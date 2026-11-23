@@ -725,7 +725,9 @@ body.light #page-home::before{background:
 #page-home .home-hero.lt-hero{background:#0d0b09;color:#f3eee6;min-height:0;max-width:none;padding:3.5rem 1.25rem 3rem;flex-direction:column;align-items:center;gap:0}
 .lt-title{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8.5vw,7.5rem);line-height:.92;text-transform:uppercase;text-align:center;color:#f3eee6;margin-bottom:2rem}
 .laptop{position:relative;width:min(100%,920px)}
-.lt-lid{background:#1a1714;border:1px solid #2e2924;border-radius:16px 16px 4px 4px;padding:14px 14px 18px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.laptop::after{content:'';position:absolute;left:4%;right:4%;bottom:-20px;height:26px;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%)}
+.lt-lid{position:relative;background:#0a0a0a;border:3px solid #c9cacd;border-radius:16px 16px 2px 2px;padding:10px 10px 14px;box-shadow:0 0 0 1px #6f7076,0 30px 80px rgba(0,0,0,.7)}
+.lt-lid::before{content:'';position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#26272b}
 .lt-screen{position:relative;border-radius:6px;aspect-ratio:16/10;background:#2d6fc4}
 .lt-bg{position:absolute;inset:0;border-radius:6px;overflow:hidden}
 .lt-bg svg{display:block;width:100%;height:100%}
@@ -735,8 +737,10 @@ body.light #page-home::before{background:
 .lt-icon{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:rgba(20,17,14,.58);border:1px solid rgba(255,255,255,.4);color:#fff}
 .lt-app.ship .lt-icon{background:#f3eee6;border-color:#f3eee6;color:#14110e}
 .lt-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.lt-base{position:relative;height:14px;width:calc(100% + 56px);margin-left:-28px;background:linear-gradient(#34302b,#14110e);border-radius:0 0 20px 20px}
-.lt-base i{position:absolute;left:50%;top:0;width:120px;height:6px;margin-left:-60px;background:#0d0b09;border-radius:0 0 8px 8px}
+.lt-base{position:relative;height:clamp(64px,11vw,104px);width:calc(100% + 56px);margin-left:-28px;background:linear-gradient(#dcdde0,#a4a5ab);clip-path:polygon(1.5% 0,98.5% 0,100% 80%,97.5% 100%,2.5% 100%,0 80%)}
+.lt-base::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(#85868b,#c9cacd)}
+.lt-keys{position:absolute;left:8%;right:8%;top:16%;height:46%;background:#151517;clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%);background-image:linear-gradient(90deg,transparent calc(100% - 3px),#2a2b2f calc(100% - 3px)),linear-gradient(transparent calc(100% - 3px),#2a2b2f calc(100% - 3px));background-size:2.9% 25%}
+.lt-pad{position:absolute;left:34%;right:34%;bottom:9%;height:24%;border:1px solid rgba(0,0,0,.2);border-radius:3px;background:linear-gradient(#cfd0d3,#b9babf)}
 .lt-screen #desk{position:absolute;inset:0 0 56px 0;width:auto;max-width:none;margin:0;padding:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
 #page-home.playing .lt-screen #desk{z-index:10}
 .lt-screen .desk{width:100%;display:flex;justify-content:center}
@@ -1420,7 +1424,7 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
           </div>
         </div>
       </div>
-      <div class="lt-base"><i></i></div>
+      <div class="lt-base"><div class="lt-keys"></div><div class="lt-pad"></div></div>
     </div>
     <p class="lt-sub">Free tools for A/B tests, ROAS, retention, and live ops.<br>Built by a CPO from 10 years running mobile games at scale.</p>
     <div class="lt-cap">Subscribe to catch up weekly</div>
