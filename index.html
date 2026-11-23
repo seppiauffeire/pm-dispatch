@@ -122,8 +122,8 @@
   --t1:#f2f2f2;
   --t2:#a8a8a8;
   --t3:#8c8c8c;
-  --accent:#3ddb7a;
-  --on-accent:#0a0a0a;
+  --accent:#ffffff;
+  --on-accent:#000000;
   --ind:#f2f2f2;
   --ind2:#aaaaaa;
   --ind-bg:rgba(255,255,255,0.06);
@@ -148,8 +148,8 @@ body{background:var(--bg);color:var(--t1);font-family:var(--sans);min-height:100
 
 
 /* ═══ DECK STYLE: coral, black, bone; Anton + Inter Tight ═══ */
-body.deck{--bg:#000000;--bg2:#0c0c0c;--bg3:#151515;--bg4:#1e1e1e;--border:#2b2b2b;--border2:#3d3d3d;--t1:#efefec;--t2:#bcbcb7;--t3:#97978f;--accent:#3ddb7a;--accent-ink:#3ddb7a;--hl:#ff5757;--on-accent:#000000;--display:'Anton','Impact',sans-serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'Inter Tight',system-ui,sans-serif;--r:3px;--r2:4px;font-family:var(--sans);letter-spacing:-0.01em}
-body.deck.light{--bg:#efefec;--bg2:#f8f8f6;--bg3:#e5e5e0;--bg4:#dadad5;--border:#cfcfc9;--border2:#b3b3ac;--t1:#000000;--t2:#34342f;--t3:#55554f;--accent:#3ddb7a;--accent-ink:#0b7a3b;--hl:#e03a3a;--on-accent:#000000}
+body.deck{--bg:#000000;--bg2:#0c0c0c;--bg3:#151515;--bg4:#1e1e1e;--border:#2b2b2b;--border2:#3d3d3d;--t1:#efefec;--t2:#bcbcb7;--t3:#97978f;--accent:#ffffff;--accent-ink:#ffffff;--hl:#ffffff;--on-accent:#000000;--display:'Anton','Impact',sans-serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'Inter Tight',system-ui,sans-serif;--r:3px;--r2:4px;font-family:var(--sans);letter-spacing:-0.01em}
+body.deck.light{--bg:#efefec;--bg2:#f8f8f6;--bg3:#e5e5e0;--bg4:#dadad5;--border:#cfcfc9;--border2:#b3b3ac;--t1:#000000;--t2:#34342f;--t3:#55554f;--accent:#000000;--accent-ink:#000000;--hl:#000000;--on-accent:#ffffff}
 body.deck *{font-synthesis-weight:none}
 body.deck .home-headline,body.deck .page-title,body.deck .home-tools h2,body.deck .guide-panel-title,body.deck .rail-info-title,body.deck .ti-group h3,body.deck .gend-arch,body.deck .ch-start-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-0.005em;line-height:0.94}
 body.deck #page-home .home-headline,body.deck .home-headline{font-size:clamp(4rem,10vw,8.5rem)!important;margin-bottom:1.25rem}
@@ -696,6 +696,8 @@ tr:hover td{background:rgba(255,255,255,0.02)}
 .roas-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-bottom:1rem}
 @media(max-width:700px){.roas-controls{grid-template-columns:1fr 1fr}}
 
+html{filter:grayscale(1)}
+
 /* ═══ HOME HERO PAGE ═══ */
 #page-home{padding:0;overflow:hidden;position:relative;min-height:calc(100vh - 56px);max-width:none;width:100%;margin:0;background:var(--bg)}
 #page-home.active{display:flex;align-items:center}
@@ -720,6 +722,30 @@ body.light #page-home::before{background:
 .home-stat-label{font-size:0.75rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-top:5px}
 .home-right{flex-shrink:0;display:flex;align-items:center;justify-content:center}
 /* Tool orbit */
+
+/* ═══ HOME HERO: laptop ═══ */
+#page-home .home-hero.lt-hero{background:#000;color:#fff;min-height:0;max-width:none;padding:3.5rem 1.25rem 3rem;flex-direction:column;align-items:center;gap:0}
+.lt-title{position:relative;z-index:2;font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8.5vw,7.5rem);line-height:.92;text-transform:uppercase;text-align:center;color:#fff;margin-bottom:-.18em}
+.laptop{position:relative;z-index:1;width:min(100%,920px)}
+.lt-lid{background:#111;border:1px solid #2a2a2a;border-radius:16px 16px 4px 4px;padding:14px 14px 18px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.lt-screen{position:relative;background:#050505;border-radius:6px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.lt-base{position:relative;height:14px;width:calc(100% + 56px);margin-left:-28px;background:linear-gradient(#2c2c2c,#111);border-radius:0 0 20px 20px}
+.lt-base i{position:absolute;left:50%;top:0;width:120px;height:6px;margin-left:-60px;background:#000;border-radius:0 0 8px 8px}
+.lt-screen #desk{width:100%;max-width:none;margin:0;padding:3.5rem 1.5rem 1.5rem}
+.lt-screen .g-panel{display:flex;flex-direction:column;align-items:center}
+.lt-screen .g-panel[hidden]{display:none}
+.lt-screen .btn-play{background:#fff;color:#000}
+.lt-app{position:absolute;top:16px;right:18px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:.72rem;font-weight:600;text-decoration:none}
+.lt-icon{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.lt-icon svg{width:28px;height:28px}
+.lt-app:hover .lt-icon,.lt-app:focus-visible .lt-icon{transform:scale(1.08)}
+.lt-sub{max-width:560px;text-align:center;font-size:.9rem;line-height:1.65;color:#bdbdbd;margin:2.25rem 0 1.5rem}
+.lt-cap{font-size:.8rem;color:#bdbdbd;margin-bottom:.6rem;text-align:center}
+.lt-form{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:420px}
+.lt-form input{flex:1;min-width:180px;padding:.6rem .8rem;background:#0c0c0c;border:1px solid #3d3d3d;border-radius:3px;color:#fff;font:inherit;font-size:.85rem}
+.lt-form button{padding:.6rem 1.1rem;border:0;border-radius:3px;background:#fff;color:#000;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+#home-nl-status{font-size:.78rem;margin-top:.5rem;min-height:16px;color:#bdbdbd}
+@media(max-width:700px){.lt-lid{padding:8px 8px 12px}.lt-screen{aspect-ratio:auto;min-height:300px}.lt-icon{width:44px;height:44px}.lt-screen #desk{padding:4.25rem 1rem 1.25rem}}
 
 /* ═══ HOME GAME (hero) ═══ */
 #page-home{overflow:visible;min-height:0}
@@ -947,7 +973,7 @@ body.light{
   --bg:#f8f8f8;--bg2:#ffffff;--bg3:#f0f0f0;--bg4:#e8e8e8;
   --border:#e0e0e0;--border2:#cccccc;
   --t1:#0a0a0a;--t2:#4d4d4d;--t3:#6b6b6b;
-  --accent:#c93412;--on-accent:#ffffff;
+  --accent:#000000;--on-accent:#ffffff;
   --ind:#0a0a0a;--ind2:#333333;--ind-bg:rgba(0,0,0,0.06);
   --cyan:#333333;--cyan-bg:rgba(0,0,0,0.04);
   --green:#136b32;--green-bg:rgba(22,163,74,0.1);
@@ -1352,47 +1378,35 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
   </div>
 </nav>
 <div class="page active" id="page-home" role="main">
-  <div class="home-hero">
-    <!-- Left -->
-    <div class="home-left">
-      <h1 class="home-headline">The toolkit<br>for <em style="-webkit-text-fill-color:inherit;font-style:italic">games PMs.</em></h1>
-      <p class="home-sub">Free tools for A/B tests, ROAS, retention, and live ops. Built by a CPO from 10 years running mobile games at scale. Always free.</p>
-      <div class="home-actions">
-        <button class="btn-play" onclick="gPlay()">PLAY<small>aka work</small></button>
-        <button class="home-skip" onclick="document.querySelector('.home-tools').scrollIntoView({behavior:'smooth'})">or jump to the tools</button>
-        <a class="home-skip home-ship" href="/game.html"><span class="nav-item-tag">New</span> Ship It, an idle game about running a studio</a>
-      </div>
-      <div id="desk">
-        <div class="desk">
-          <div class="g-panel" id="g-idle">
-            <div class="g-teaser">
-              <div class="postit" style="--rot:-5deg;--dl:0s"><i></i><i></i><i></i></div>
-              <div class="postit c2" style="--rot:3deg;--dl:-1.6s"><i></i><i></i><i></i></div>
-              <div class="postit c3" style="--rot:-2deg;--dl:-3.2s"><i></i><i></i><i></i></div>
+  <div class="home-hero lt-hero">
+    <h1 class="lt-title">The toolkit<br>for games PMs</h1>
+    <div class="laptop">
+      <div class="lt-lid">
+        <div class="lt-screen">
+          <a class="lt-app" href="/game.html" aria-label="Open Ship It, an idle game about running a studio">
+            <span class="lt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="square"><path d="M6 18L18 6M9 6h9v9"/></svg></span>
+            Ship It
+          </a>
+          <div id="desk">
+            <div class="desk">
+              <div class="g-panel" id="g-idle">
+                <button class="btn-play" onclick="gPlay()">WORK<small>aka investigate</small></button>
+              </div>
+              <div class="g-panel" id="g-pick" hidden></div>
+              <div class="g-panel" id="g-run" hidden></div>
             </div>
-            <div class="g-inbox-label">3 new tickets on your desk</div>
           </div>
-          <div class="g-panel" id="g-pick" hidden></div>
-          <div class="g-panel" id="g-run" hidden></div>
         </div>
       </div>
-      <div class="home-stats">
-        <div class="home-stat"><div class="home-stat-val">20+</div><div class="home-stat-label">Tools</div></div>
-        <div class="home-stat"><div class="home-stat-val">5</div><div class="home-stat-label">Frameworks</div></div>
-        <div class="home-stat"><div class="home-stat-val">Free</div><div class="home-stat-label">Always</div></div>
-      </div>
-
-      <!-- Newsletter inline form -->
-      <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border2)">
-        <div style="font-size:0.78rem;color:var(--t3);margin-bottom:0.65rem">Weekly newsletter on PM, growth, and mobile monetization</div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-          <input type="email" id="home-email" placeholder="your@email.com" style="flex:1;min-width:160px;padding:0.55rem 0.8rem;background:rgba(255,255,255,0.06);border:1px solid var(--border2);border-radius:8px;color:var(--t1);font-size:0.82rem;font-family:var(--sans);outline:none">
-          <button onclick="submitNewsletter('home-email')" style="padding:0.55rem 1rem;border:none;border-radius:8px;cursor:pointer;background:var(--accent);color:var(--on-accent);font-size:0.82rem;font-weight:600;font-family:var(--sans);white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.35);transition:all 0.18s" onmouseover="this.style.boxShadow='0 4px 18px rgba(0,0,0,0.6)';this.style.transform='translateY(-1px)'" onmouseout="this.style.boxShadow='0 2px 12px rgba(0,0,0,0.35)';this.style.transform=''">Subscribe →</button>
-        </div>
-        <div id="home-nl-status" style="font-size:0.75rem;margin-top:0.4rem;min-height:16px;color:var(--t3)"></div>
-      </div>
-
+      <div class="lt-base"><i></i></div>
     </div>
+    <p class="lt-sub">Free tools for A/B tests, ROAS, retention, and live ops.<br>Built by a CPO from 10 years running mobile games at scale.</p>
+    <div class="lt-cap">Subscribe to catch up weekly</div>
+    <div class="lt-form">
+      <input type="email" id="home-email" placeholder="your@email.com" aria-label="Email address">
+      <button type="button" onclick="submitNewsletter('home-email')">Subscribe</button>
+    </div>
+    <div id="home-nl-status" role="status"></div>
   </div>
   <div class="home-tools">
     <h2>Everything on the site</h2>
