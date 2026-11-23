@@ -724,31 +724,26 @@ body.light #page-home::before{background:
 /* ═══ HOME HERO: laptop ═══ */
 #page-home .home-hero.lt-hero{background:#0d0b09;color:#f3eee6;min-height:0;max-width:none;padding:3.5rem 1.25rem 3rem;flex-direction:column;align-items:center;gap:0}
 .lt-title{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8.5vw,7.5rem);line-height:.92;text-transform:uppercase;text-align:center;color:#f3eee6;margin-bottom:2rem}
-.laptop{position:relative;width:min(100%,920px)}
-.laptop::after{content:'';position:absolute;left:4%;right:4%;bottom:-20px;height:26px;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%)}
-.lt-lid{position:relative;background:#0a0a0a;border:3px solid #c9cacd;border-radius:16px 16px 2px 2px;padding:10px 10px 14px;box-shadow:0 0 0 1px #6f7076,0 30px 80px rgba(0,0,0,.7)}
-.lt-lid::before{content:'';position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#26272b}
-.lt-screen{position:relative;border-radius:6px;aspect-ratio:16/10;background:#2d6fc4}
-.lt-bg{position:absolute;inset:0;border-radius:6px;overflow:hidden}
+.laptop{position:relative;width:min(100%,1100px)}
+.lt-photo{display:block;width:100%;height:auto;border-radius:10px}
+.lt-screen{position:absolute;left:22.36%;top:19.95%;width:55.18%;height:46.46%;border-radius:2px;background:#2d6fc4;overflow:visible}
+.lt-screen::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:2px;background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 38%)}
+.lt-bg{position:absolute;inset:0;border-radius:2px;overflow:hidden}
 .lt-bg svg{display:block;width:100%;height:100%}
-.lt-icons{position:absolute;top:12px;left:12px;bottom:68px;z-index:1;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,max-content);gap:4px 8px;align-content:start;justify-content:start}
-.lt-app{display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;padding:6px 2px;border-radius:4px;color:#fff;font:600 .72rem/1.15 var(--sans);text-align:center;text-decoration:none;text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.9);background:none;border:0;cursor:pointer}
+.lt-icons{position:absolute;top:8px;left:8px;bottom:48px;z-index:1;display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,max-content);gap:2px 4px;align-content:start;justify-content:start}
+.lt-app{display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:4px 2px;border-radius:4px;color:#fff;font:600 .7rem/1.15 var(--sans);text-align:center;text-decoration:none;text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.9);background:none;border:0;cursor:pointer}
 .lt-app:hover,.lt-app:focus-visible{background:rgba(255,255,255,.2)}
-.lt-icon{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:rgba(20,17,14,.58);border:1px solid rgba(255,255,255,.4);color:#fff}
+.lt-icon{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:rgba(20,17,14,.58);border:1px solid rgba(255,255,255,.4);color:#fff}
 .lt-app.ship .lt-icon{background:#f3eee6;border-color:#f3eee6;color:#14110e}
-.lt-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.lt-base{position:relative;height:clamp(64px,11vw,104px);width:calc(100% + 56px);margin-left:-28px;background:linear-gradient(#dcdde0,#a4a5ab);clip-path:polygon(1.5% 0,98.5% 0,100% 80%,97.5% 100%,2.5% 100%,0 80%)}
-.lt-base::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(#85868b,#c9cacd)}
-.lt-keys{position:absolute;left:8%;right:8%;top:16%;height:46%;background:#151517;clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%);background-image:linear-gradient(90deg,transparent calc(100% - 3px),#2a2b2f calc(100% - 3px)),linear-gradient(transparent calc(100% - 3px),#2a2b2f calc(100% - 3px));background-size:2.9% 25%}
-.lt-pad{position:absolute;left:34%;right:34%;bottom:9%;height:24%;border:1px solid rgba(0,0,0,.2);border-radius:3px;background:linear-gradient(#cfd0d3,#b9babf)}
-.lt-screen #desk{position:absolute;inset:0 0 56px 0;width:auto;max-width:none;margin:0;padding:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.lt-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lt-screen #desk{position:absolute;inset:0 0 44px 0;width:auto;max-width:none;margin:0;padding:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
 #page-home.playing .lt-screen #desk{z-index:10}
-.lt-screen .desk{width:100%;display:flex;justify-content:center}
+.lt-screen .desk{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .lt-screen .g-panel{display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .lt-screen .g-panel[hidden]{display:none}
 .lt-screen #g-pick{max-width:640px;max-height:100%;overflow:auto;background:rgba(20,17,14,.93);border:1px solid #40392f;border-radius:6px;padding:1rem}
-.lt-task{position:absolute;left:0;right:0;bottom:0;z-index:3;height:56px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0 8px;background:linear-gradient(#3a352f,#1a1714);border-top:1px solid rgba(255,255,255,.22);border-radius:0 0 6px 6px}
-#page-home .lt-task .btn-play{flex-direction:row;align-items:baseline;gap:.65rem;height:44px;padding:0 1.2rem;border-radius:4px;font-size:1.8rem;line-height:44px;background:#f3eee6;color:#14110e;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.lt-task{position:absolute;left:0;right:0;bottom:0;z-index:3;height:44px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0 8px;background:linear-gradient(#3a352f,#1a1714);border-top:1px solid rgba(255,255,255,.22);border-radius:0 0 6px 6px}
+#page-home .lt-task .btn-play{flex-direction:row;align-items:baseline;gap:.5rem;height:34px;padding:0 .9rem;border-radius:3px;font-size:1.35rem;line-height:34px;background:#f3eee6;color:#14110e;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 #page-home .lt-task .btn-play small{margin:0;font-size:.7rem;line-height:1;letter-spacing:.14em;opacity:.75}
 .lt-clock{color:#e6dfd3;font-size:.8rem;font-weight:600;padding:0 .5rem}
 .lt-sub{max-width:560px;text-align:center;font-size:.9rem;line-height:1.65;color:#c2b9ab;margin:2.25rem 0 1.5rem}
@@ -757,7 +752,7 @@ body.light #page-home::before{background:
 .lt-form input{flex:1;min-width:180px;padding:.6rem .8rem;background:#171411;border:1px solid #40392f;border-radius:3px;color:#f3eee6;font:inherit;font-size:.85rem}
 .lt-form button{padding:.6rem 1.1rem;border:0;border-radius:3px;background:#f3eee6;color:#14110e;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 #home-nl-status{font-size:.78rem;margin-top:.5rem;min-height:16px;color:#c2b9ab}
-@media(max-width:700px){.lt-lid{padding:8px 8px 12px}.lt-screen{aspect-ratio:auto;min-height:380px}.lt-icons{grid-template-rows:repeat(3,max-content);bottom:64px}.lt-app{width:66px;font-size:.7rem}.lt-icon{width:40px;height:40px}.lt-clock{display:none}#page-home .lt-task .btn-play{font-size:1.5rem}}
+@media(max-width:900px){.lt-photo{display:none}.lt-screen{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:380px;border-radius:10px;border:3px solid #c9cacd}.lt-bg,.lt-screen::after{border-radius:7px}.lt-icons{top:12px;left:12px;bottom:60px}.lt-app{width:66px}.lt-icon{width:40px;height:40px}.lt-screen #desk{inset:0 0 52px 0}.lt-task{height:52px}#page-home .lt-task .btn-play{height:40px;line-height:40px;font-size:1.5rem}.lt-clock{display:none}}
 
 /* ═══ HOME GAME (hero) ═══ */
 #page-home{overflow:visible;min-height:0}
@@ -1393,7 +1388,7 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
   <div class="home-hero lt-hero">
     <h1 class="lt-title">The toolkit<br>for games PMs</h1>
     <div class="laptop">
-      <div class="lt-lid">
+      <img class="lt-photo" src="assets/laptop.jpg" width="1024" height="762" alt="">
         <div class="lt-screen">
           <div class="lt-bg" aria-hidden="true"><svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice">
             <defs>
@@ -1423,8 +1418,6 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
             <span class="lt-clock" id="lt-clock"></span>
           </div>
         </div>
-      </div>
-      <div class="lt-base"><div class="lt-keys"></div><div class="lt-pad"></div></div>
     </div>
     <p class="lt-sub">Free tools for A/B tests, ROAS, retention, and live ops.<br>Built by a CPO from 10 years running mobile games at scale.</p>
     <div class="lt-cap">Subscribe to catch up weekly</div>
