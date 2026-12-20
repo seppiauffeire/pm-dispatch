@@ -6905,17 +6905,20 @@ buildIndex();
   const uPx=()=>mobile()?1:$('lt-screen').querySelector('.lt-task').getBoundingClientRect().height/30;
   const scaleWins=k=>screen.querySelectorAll('.lt-win').forEach(w=>['left','top','width','height'].forEach(p=>{const v=w.style[p]; if(v&&v.endsWith('px')) w.style[p]=(parseFloat(v)*k)+'px';}));
   const zoomVec=()=>{const r=screen.getBoundingClientRect(),sr=scene.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,s=Math.min(vw/r.width,vh/r.height);
-    scene.style.transformOrigin=(r.left+r.width/2-sr.left)+'px '+(r.top+r.height/2-sr.top)+'px';
-    return 'translate('+(vw/2-r.left-r.width/2)+'px,'+(vh/2-r.top-r.height/2)+'px) scale('+s+')';};
+    // pin the screen's top-left to the viewport's: the desktop inside is laid out from that corner, so icons and windows land exactly where they were
+    scene.style.transformOrigin=(r.left-sr.left)+'px '+(r.top-sr.top)+'px';
+    return 'translate('+(-r.left)+'px,'+(-r.top)+'px) scale('+s+')';};
   const EASE='transform .95s cubic-bezier(.65,0,.25,1)';
   function enter(cb){
     if(busy||inside()) return; busy=true;
     const done=()=>{const u0=uPx(); body.classList.add('lt-in'); scaleWins(uPx()/u0); busy=false; if(cb) setTimeout(cb,0);};
     if(mobile()||still()){done();return;}
     const v=zoomVec(); body.classList.add('lt-zooming'); scene.style.transition=EASE; scene.style.transform=v;
+    // on a tall window the zoomed taskbar sits above the viewport bottom: slide it down instead of jumping
+    const sr0=screen.getBoundingClientRect(), gap=Math.max(0,innerHeight-sr0.height*Math.min(innerWidth/sr0.width,innerHeight/sr0.height));
     // the laptop body fades away over the last stretch; the screen (icons, windows) stays put, so the hand-off is seamless
     setTimeout(()=>body.classList.add('lt-fading'),450);
-    setTimeout(()=>{scene.style.transition='none'; scene.style.transform=''; body.classList.remove('lt-zooming'); done();},980);
+    setTimeout(()=>{scene.style.transition='none'; scene.style.transform=''; body.classList.remove('lt-zooming'); done(); if(gap>1&&screen.querySelector('.lt-task').animate) screen.querySelector('.lt-task').animate([{transform:'translateY('+(-gap)+'px)'},{transform:'none'}],{duration:400,easing:'ease-out'});},980);
   }
   function exit(){
     if(busy||!inside()) return; busy=true;
