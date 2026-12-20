@@ -744,10 +744,17 @@ body.light #page-home::before{background:
 .lt-icon{width:calc(var(--u)*38);height:calc(var(--u)*38);display:block;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.55))}
 .lt-app.ship{font-weight:700}
 .lt-app.ship .lt-icon{width:calc(var(--u)*44);height:calc(var(--u)*44);margin-bottom:calc(var(--u)*-3)}
-.lt-win{--k:0;position:absolute;left:calc(var(--u)*(176 + var(--k)*26));top:calc(var(--u)*(20 + var(--k)*22));width:calc(var(--u)*530);height:calc(var(--u)*356);min-width:calc(var(--u)*240);min-height:calc(var(--u)*160);display:flex;flex-direction:column;overflow:hidden;resize:both;background:#ece9d8;border:2px solid #0a3fc4;border-top:0;border-radius:8px 8px 2px 2px;box-shadow:3px 4px 12px rgba(0,0,0,.45);z-index:10;color:#1d1d1f}
+.lt-win{--k:0;position:absolute;left:calc(var(--u)*(176 + var(--k)*26));top:calc(var(--u)*(20 + var(--k)*22));width:calc(var(--u)*530);height:calc(var(--u)*356);min-width:calc(var(--u)*240);min-height:calc(var(--u)*160);display:flex;flex-direction:column;overflow:hidden;background:#ece9d8;border:2px solid #0a3fc4;border-top:0;border-radius:8px 8px 2px 2px;box-shadow:3px 4px 12px rgba(0,0,0,.45);z-index:10;color:#1d1d1f}
 .lt-win.app{width:calc(var(--u)*580);height:calc(var(--u)*390)}
 #lt-win{left:calc(var(--u)*166);top:calc(var(--u)*8);width:calc(var(--u)*552);height:calc(var(--u)*396)}
 .lt-win.closed{display:none}
+.lt-rz{position:absolute;z-index:5;touch-action:none}
+.lt-rz.n,.lt-rz.s{left:10px;right:10px;height:5px;cursor:ns-resize}.lt-rz.e,.lt-rz.w{top:10px;bottom:10px;width:5px;cursor:ew-resize}
+.lt-rz.n{top:0}.lt-rz.s{bottom:0}.lt-rz.e{right:0}.lt-rz.w{left:0}
+.lt-rz.ne,.lt-rz.nw,.lt-rz.se,.lt-rz.sw{width:12px;height:12px}
+.lt-rz.ne{top:0;right:0;cursor:nesw-resize}.lt-rz.sw{bottom:0;left:0;cursor:nesw-resize}.lt-rz.nw{top:0;left:0;cursor:nwse-resize}.lt-rz.se{bottom:0;right:0;cursor:nwse-resize}
+.lt-win.max .lt-rz,.lt-win .lt-rz{display:none}.lt-in .lt-win:not(.max) .lt-rz{display:block}
+@media(max-width:900px){.lt-in .lt-win .lt-rz{display:none}}
 .lt-win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - var(--u)*30)!important;border-radius:0;resize:none}
 .lt-wt{flex:none;display:flex;align-items:center;gap:calc(var(--u)*6);height:calc(var(--u)*26);padding:0 calc(var(--u)*4) 0 calc(var(--u)*7);border-radius:6px 6px 0 0;background:linear-gradient(#3c8bff 0,#0a5bef 10%,#0453e6 45%,#0a55e8 88%,#0a46c8 100%);color:#fff;font-weight:700;font-size:max(var(--fm),calc(var(--u)*11.5));text-shadow:1px 1px 0 #0a2f94;cursor:default;user-select:none;touch-action:none}
 .lt-wt b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -785,7 +792,11 @@ body.light #page-home::before{background:
 #page-home.playing .lt-win .g-topin,#page-home.playing .lt-win .g-body{max-width:none}
 .lt-task{position:absolute;left:0;right:0;bottom:0;z-index:300;height:calc(var(--u)*30);display:flex;align-items:stretch;gap:calc(var(--u)*6);background:linear-gradient(#3168d5 0,#4993e6 6%,#2a62d6 14%,#245edb 50%,#2459d0 90%,#1941a5 100%);border-top:1px solid #0c3fb8;font-size:max(var(--fm),calc(var(--u)*11));color:#fff}
 .lt-start{flex:none;display:flex;align-items:center;gap:calc(var(--u)*6);padding:0 calc(var(--u)*20) 0 calc(var(--u)*12);border:0;border-radius:0 calc(var(--u)*14) calc(var(--u)*14) 0;background:linear-gradient(#5cb85c,#3c9a3c 20%,#2f8a2f 70%,#1f6f1f);box-shadow:inset -2px 0 3px rgba(0,0,0,.35),inset 0 2px 2px rgba(255,255,255,.35);color:#fff;font:italic 700 max(calc(var(--fm)*1.2),calc(var(--u)*17))/1 'Trebuchet MS',Tahoma,sans-serif;text-shadow:1px 1px 2px rgba(0,0,0,.6);cursor:pointer}
-.lt-start svg{width:calc(var(--u)*18);height:calc(var(--u)*18)}
+.lt-sm{position:absolute;left:0;bottom:calc(var(--u)*30);z-index:299;width:calc(var(--u)*150);padding:calc(var(--u)*3);display:flex;flex-direction:column;background:#fff;border:2px solid #245edb;border-bottom:0;border-radius:calc(var(--u)*7) calc(var(--u)*7) 0 0;box-shadow:2px -2px 8px rgba(0,0,0,.4);font-size:max(var(--fm),calc(var(--u)*11))}
+.lt-sm[hidden]{display:none}
+.lt-sm button{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*6);border:0;background:none;color:#1d1d1f;font:inherit;text-align:left;cursor:pointer}
+.lt-sm button:hover{background:#316ac5;color:#fff}
+.lt-sm .lt-icon{width:calc(var(--u)*18);height:calc(var(--u)*18);flex:none}
 .lt-start:hover{filter:brightness(1.1)}
 .lt-tbs{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*4);overflow:hidden}
 .lt-tb{flex:0 1 calc(var(--u)*140);min-width:0;display:flex;align-items:center;gap:calc(var(--u)*6);height:calc(var(--u)*22);padding:0 calc(var(--u)*8);border:1px solid #1a47b0;border-radius:3px;background:linear-gradient(#4a8cf5,#2e6ae0);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);white-space:nowrap;overflow:hidden}
@@ -1521,8 +1532,8 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
         <img class="lt-photo" src="assets/laptop-cut.png" width="1002" height="734" alt="">
         <div class="lt-screen" id="lt-screen">
           <nav class="lt-icons" id="lt-icons" aria-label="Games, tools and guides"></nav>
-          <div class="lt-win" id="lt-win" role="group" aria-label="Investigate">
-            <div class="lt-wt"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg><b>Investigate</b><div class="lt-wb"><button type="button" class="n" aria-label="Minimize" data-w="min">&#8211;</button><button type="button" class="m" aria-label="Maximize" data-w="max">&#9633;</button><button type="button" class="x" aria-label="Close" data-w="close">&#10005;</button></div></div>
+          <div class="lt-win" id="lt-win" role="group" aria-label="MSG">
+            <div class="lt-wt"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg><b>MSG</b><div class="lt-wb"><button type="button" class="n" aria-label="Minimize" data-w="min">&#8211;</button><button type="button" class="m" aria-label="Maximize" data-w="max">&#9633;</button><button type="button" class="x" aria-label="Close" data-w="close">&#10005;</button></div></div>
             <div id="desk">
               <div class="desk">
                 <div class="g-panel lt-idle" id="g-idle"></div>
@@ -1532,8 +1543,9 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
             </div>
           </div>
           <div class="lt-task">
-            <button class="lt-start" type="button" id="lt-start"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>Work</button>
-            <div class="lt-tbs" id="lt-tbs"><button class="lt-tb on" type="button" id="lt-tb" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>Investigate</button></div>
+            <button class="lt-start" type="button" id="lt-start" aria-haspopup="true" aria-expanded="false">Work</button>
+            <div class="lt-sm" id="lt-sm" hidden></div>
+            <div class="lt-tbs" id="lt-tbs"><button class="lt-tb on" type="button" id="lt-tb" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>MSG</button></div>
             <div class="lt-tray"><button class="lt-exit" type="button" id="lt-exit" title="Back to the site (Esc)">Exit</button><span id="lt-clock"></span></div>
           </div>
         </div>
@@ -6913,6 +6925,22 @@ buildIndex();
     w.tbBtn=btn; btn.win=w;
     btn.onclick=()=>{const hid=w.classList.contains('closed'); if(hid){w.classList.remove('closed');front(w);} else if(btn.classList.contains('on')&&+w.style.zIndex===zi){w.classList.add('closed');btn.classList.remove('on');} else front(w);};
     w.addEventListener('pointerdown',()=>front(w));
+    ['n','s','e','w','ne','nw','se','sw'].forEach(d=>{
+      const h=document.createElement('i'); h.className='lt-rz '+d; w.appendChild(h);
+      h.addEventListener('pointerdown',e=>{
+        if(!inside()||w.classList.contains('max')) return; e.preventDefault(); h.setPointerCapture(e.pointerId);
+        const sr=screen.getBoundingClientRect(), r=w.getBoundingClientRect(), cs=getComputedStyle(w), mw=parseFloat(cs.minWidth)||120, mh=parseFloat(cs.minHeight)||80;
+        const L=r.left-sr.left, T=r.top-sr.top, R=L+r.width, B=T+r.height, X=e.clientX, Y=e.clientY;
+        const mv=ev=>{let l=L,t=T,rt=R,b=B,dx=ev.clientX-X,dy=ev.clientY-Y;
+          if(d.includes('e')) rt=Math.min(sr.width,Math.max(L+mw,R+dx));
+          if(d.includes('w')) l=Math.max(0,Math.min(R-mw,L+dx));
+          if(d.includes('s')) b=Math.min(sr.height-uPx()*30,Math.max(T+mh,B+dy));
+          if(d.includes('n')) t=Math.max(0,Math.min(B-mh,T+dy));
+          Object.assign(w.style,{left:l+'px',top:t+'px',width:(rt-l)+'px',height:(b-t)+'px'});};
+        const up=()=>{h.removeEventListener('pointermove',mv); h.removeEventListener('pointerup',up);};
+        h.addEventListener('pointermove',mv); h.addEventListener('pointerup',up);
+      });
+    });
     w.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const k=b.dataset.w; if(k==='max') w.classList.toggle('max'); else if(k==='min'){w.classList.add('closed');btn.classList.remove('on');} else closeWin(w);});
     const t=w.querySelector('.lt-wt'); t.ondblclick=e=>{if(!e.target.closest('button')) w.classList.toggle('max');};
     t.addEventListener('pointerdown',e=>{
@@ -6948,9 +6976,15 @@ buildIndex();
     el.innerHTML=icon(nm,'lt-icon')+'<span>'+nm+'</span>';
     host.appendChild(el);
   });
-  const inv=$('lt-win'); wins.Investigate=inv; inv.dataset.name='Investigate'; wire(inv,$('lt-tb')); front(inv);
+  const inv=$('lt-win'); wins.MSG=inv; inv.dataset.name='MSG'; wire(inv,$('lt-tb')); front(inv);
   if(mobile()){inv.classList.add('closed'); $('lt-tb').classList.remove('on');}
-  $('lt-start').onclick=()=>{inv.classList.remove('closed'); front(inv);};
+  const sm=$('lt-sm'), st=$('lt-start'), smShut=()=>{sm.hidden=true; st.setAttribute('aria-expanded','false');};
+  const smRow=(ic,nm,fn)=>{const b=document.createElement('button'); b.type='button'; b.innerHTML=ic+'<span>'+nm+'</span>'; b.onclick=()=>{smShut(); fn();}; sm.appendChild(b);};
+  smRow('<svg class="lt-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>','MSG',()=>{inv.classList.remove('closed'); front(inv);});
+  document.querySelectorAll('.nav-group .nav-item').forEach(it=>{const nm=it.querySelector('.nav-item-name').firstChild.textContent.trim(); smRow(icon(nm,'lt-icon'),nm,()=>host.querySelector('[data-name="'+nm+'"]').click());});
+  st.onclick=e=>{e.stopPropagation(); sm.hidden=!sm.hidden; st.setAttribute('aria-expanded',String(!sm.hidden));};
+  document.addEventListener('click',e=>{if(!sm.hidden&&!e.target.closest('#lt-sm')) smShut();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sm.hidden){smShut(); e.stopImmediatePropagation();}},true);
   $('lt-exit').onclick=exit;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inside()&&!body.classList.contains('g-lock')) exit();});
   // the first touch on the screen zooms into it, then the touch is replayed
