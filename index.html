@@ -735,7 +735,15 @@ body.light #page-home::before{background:
 .lt-form{display:flex;gap:.5rem;align-items:center}
 .lt-form{width:min(520px,100%)}
 .lt-form input{flex:1;min-width:0;padding:.7rem 1.1rem;background:var(--bg2);border:1px solid var(--border2);border-radius:999px;color:var(--t1);font:inherit;font-size:.9rem}
-.lt-form input::placeholder{color:var(--t3)}
+.lt-form input::placeholder{color:transparent}
+.lt-inwrap{position:relative;flex:1;min-width:0}
+.lt-inwrap input{width:100%;box-sizing:border-box}
+.lt-mq{position:absolute;inset:1px 1.1rem;overflow:hidden;white-space:nowrap;pointer-events:none;display:flex;align-items:center;font-size:.9rem;color:var(--t3);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lt-mq span{flex:none;display:inline-block;padding-right:3rem;animation:ltMq 12s linear infinite}
+@keyframes ltMq{to{transform:translateX(-100%)}}
+.lt-inwrap:focus-within .lt-mq,.lt-inwrap input:not(:placeholder-shown)+.lt-mq{display:none}
+@media(prefers-reduced-motion:reduce){.lt-mq span{animation:none}}
+.lt-veil{position:fixed;inset:0;z-index:400;pointer-events:none;opacity:0;transition:opacity .4s ease-out;background:#3a6ea5 url(assets/bliss-hd.jpg) center/cover no-repeat}
 .lt-form button{padding:.62rem 1.2rem;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 .88rem/1 var(--sans);cursor:pointer}
 #home-nl-status{width:100%;text-align:center;font-size:.78rem;color:var(--t2);min-height:0}
 .lt-icons{position:absolute;left:calc(var(--u)*6);top:calc(var(--u)*8);bottom:calc(var(--u)*36);display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,max-content);gap:calc(var(--u)*4) calc(var(--u)*2);align-content:start;justify-content:start}
@@ -1554,7 +1562,7 @@ body.light .glass-stat-item{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,
     <div class="lt-wall" aria-hidden="true"></div>
     <div class="lt-foot">
       <div class="lt-form">
-        <input type="email" id="home-email" placeholder="Subscribe for product, liveops and monetization insights" aria-label="Email address">
+        <div class="lt-inwrap"><input type="email" id="home-email" placeholder="Subscribe for product, liveops and monetization insights" aria-label="Email address"><div class="lt-mq" aria-hidden="true"><span>Subscribe for product, liveops and monetization insights</span><span>Subscribe for product, liveops and monetization insights</span></div></div>
         <button type="button" onclick="submitNewsletter('home-email')">Subscribe</button>
       </div>
       <div id="home-nl-status" role="status"></div>
@@ -6905,7 +6913,10 @@ buildIndex();
     const done=()=>{const u0=uPx(); body.classList.add('lt-in'); scaleWins(uPx()/u0); busy=false; if(cb) setTimeout(cb,0);};
     if(mobile()||still()){done();return;}
     const v=zoomVec(); body.classList.add('lt-zooming'); scene.style.transition=EASE; scene.style.transform=v;
-    setTimeout(()=>{scene.style.transition='none'; scene.style.transform=''; body.classList.remove('lt-zooming'); done();},980);
+    // the wallpaper fades in over the last stretch, so the hand-off to the full-screen desktop is not a cut
+    const veil=document.createElement('div'); veil.className='lt-veil'; body.appendChild(veil);
+    setTimeout(()=>{veil.style.opacity=1;},520);
+    setTimeout(()=>{scene.style.transition='none'; scene.style.transform=''; body.classList.remove('lt-zooming'); done(); setTimeout(()=>{veil.style.opacity=0; setTimeout(()=>veil.remove(),450);},60);},980);
   }
   function exit(){
     if(busy||!inside()) return; busy=true;
