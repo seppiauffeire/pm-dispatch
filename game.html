@@ -27,6 +27,7 @@ html,body{min-height:100vh;background:var(--bg);color:var(--t1);font-family:var(
 #sticky-header{background:var(--bg);z-index:1001}
 .gnav-back{display:flex;align-items:center;gap:5px;color:var(--t2);font-size:0.88rem;text-decoration:none;transition:color .15s;background:none;border:none;cursor:pointer;font-family:var(--sans)}
 .gnav-back:hover{color:var(--t1)}
+.gnav-back b{color:var(--t1);font-weight:700;letter-spacing:-.03em;font-size:1rem}.gnav-back span{color:var(--t3);font-weight:500;margin-left:2px}
 .gnav-title{font-family:var(--display);font-size:1.25rem;font-weight:400;letter-spacing:0.02em;text-transform:uppercase}
 *{font-synthesis-weight:none}
 .gnav-right{display:flex;gap:0.75rem;align-items:center}
@@ -250,10 +251,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 
 <div id="sticky-header" style="position:sticky;top:0;z-index:100">
 <nav class="gnav" style="position:static">
-  <a href="/" class="gnav-back">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    PM Dispatch
-  </a>
+  <a href="/" class="gnav-back"><b>PM Dispatch</b><span>/ Games</span></a>
   <h1 class="gnav-title">SHIP IT: PM IDLE</h1>
   <div class="gnav-right">
     <div class="gnav-save" id="save-ind">● autosave on</div>

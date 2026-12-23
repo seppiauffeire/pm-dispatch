@@ -221,6 +221,8 @@ a{text-underline-offset:0.18em}
   color:var(--t1);letter-spacing:-0.01em;
 }
 .brand-name span{color:var(--t2);}
+.brand-sec{font-style:normal;font-weight:500;color:var(--t3);margin-left:.4em}.brand-sec:empty{display:none}
+@media(max-width:700px){.brand-sec{display:none}}
 .nav-tabs{display:flex;align-items:center;gap:2px;flex:1}
 .nav-tab{
   display:flex;align-items:center;gap:6px;
@@ -1278,21 +1280,25 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
 .ab-ns{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}.ab-n b{display:block;font-family:var(--display);font-size:2.2rem;letter-spacing:-.05em;line-height:1;color:var(--t1)}.ab-n span{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--t3)}
 @media(max-width:820px){.ab-hero{grid-template-columns:1fr}.ab-img{order:-1}}
 @media(prefers-reduced-motion:reduce){.ab-red i,.ab-real,.ab-img img,.ab-bar i{transition:none}}
-.ab-dial{border:1px solid var(--border2);background:var(--bg2);color:var(--t1);border-radius:22px;padding:1.6rem 1.7rem 1.4rem;width:min(92vw,380px);margin:auto}
-.ab-dial::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
-.ab-dial h3{font-family:var(--display);font-size:1.25rem;letter-spacing:-.03em;margin:.2rem 0 .3rem}
-.ab-dial p{font-size:.85rem;color:var(--t2);margin-bottom:1.2rem}
-.ab-wh{display:flex;gap:10px;justify-content:center}
-.ab-w{display:flex;flex-direction:column;align-items:center;gap:6px;width:58px}
-.ab-w button{width:100%;height:30px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--t1);cursor:pointer;font-size:.8rem}
-.ab-w button:disabled{opacity:.3;cursor:default}
-.ab-d{width:100%;height:64px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border2);font:700 2rem var(--mono);background:var(--bg)}
-.ab-h{height:18px;font:700 .85rem var(--mono);color:var(--t3)}.ab-h.ok{color:var(--green)}
-.ab-dm{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.78rem;color:var(--t3)}
-.ab-dm button{background:none;border:0;color:var(--t2);cursor:pointer;font:inherit;text-decoration:underline}
-.ab-try{margin-top:1rem;width:100%;font:600 .92rem var(--sans);padding:.7rem;border-radius:99px;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent)}
-.ab-dial.shake .ab-wh{animation:abSh .3s}@keyframes abSh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media(prefers-reduced-motion:reduce){.ab-dial.shake .ab-wh{animation:none}}
+.ab-geo{border:1px solid var(--border2);background:var(--bg2);color:var(--t1);border-radius:22px;padding:0;width:min(94vw,900px);max-height:94vh;margin:auto;overflow:hidden}
+.ab-geo::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.ab-gh{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--border)}
+.ab-gr{font:600 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--t3)}
+.ab-gq{font-family:var(--display);font-size:clamp(1.05rem,3vw,1.5rem);font-weight:700;letter-spacing:-.035em;text-align:center}
+.ab-gs{font:600 .7rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--t3);text-align:right;min-width:90px}.ab-gs b{display:block;font:700 1.2rem var(--mono);color:var(--t1);letter-spacing:0;margin-top:3px}
+.ab-map{position:relative;background:var(--bg);line-height:0}
+.ab-map svg{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation}
+.ab-map path{fill:color-mix(in srgb,var(--t1) 15%,var(--bg));stroke:var(--bg);stroke-width:.5}
+.ab-pin{fill:var(--accent);stroke:var(--bg);stroke-width:2}.ab-tg{fill:var(--green);stroke:var(--bg);stroke-width:2}
+.ab-ln{stroke:var(--t2);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+.ab-res{position:absolute;left:14px;top:14px;width:min(250px,60%);background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:1rem;line-height:1.4;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.ab-res small{display:block;font-size:.75rem;color:var(--t3);margin-bottom:.5rem}
+.ab-fd{display:flex;align-items:baseline;gap:4px}.ab-fd i{font:700 1.7rem var(--mono);font-style:normal;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:.1rem .45rem}.ab-fd span{font-size:.9rem;color:var(--t2);margin-left:4px}
+.ab-pts{margin:.7rem 0;font:700 .9rem var(--mono);color:var(--green)}
+.ab-gnext{width:100%;font:600 .88rem var(--sans);padding:.6rem;border-radius:99px;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.ab-gf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:var(--accent);color:var(--on-accent);font-size:.88rem;min-height:46px}
+.ab-gf button{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font:inherit;text-decoration:underline;white-space:nowrap}
+.ab-res[hidden]{display:none}
 /* Nav SVG tab icons */
 .tab-icon-svg{width:15px;height:15px;flex-shrink:0;opacity:0.75}
 .nav-tab.active .tab-icon-svg,.nav-tab:hover .tab-icon-svg{opacity:1}
@@ -1519,7 +1525,7 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
 <!-- ═══ TOP NAV ═══ -->
 <nav class="topnav" aria-label="Main">
   <div class="brand" onclick="switchPage('home')" style="cursor:pointer" title="Home">
-    <span class="brand-name">PM<span>Dispatch</span></span>
+    <span class="brand-name">PM<span>Dispatch</span><em class="brand-sec" id="brand-sec"></em></span>
   </div>
   <div class="nav-tabs" id="nav-tabs">
     <a class="nav-tab" href="/skills.html" style="text-decoration:none"><svg class="tab-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span class="tab-label">Skills</span></a>
@@ -2722,23 +2728,33 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
     </div>
 
   </div>
-<dialog class="ab-dial" id="ab-dial" aria-labelledby="ab-dt">
-  <h3 id="ab-dt">Crack the code</h3>
-  <p>Turn each dial to the right digit. After a try, an arrow shows whether it should go higher or lower</p>
-  <div class="ab-wh" id="ab-wh"></div>
-  <button type="button" class="ab-try" id="ab-try">Try code</button>
-  <div class="ab-dm"><span id="ab-tries">Tries: 0</span><button type="button" id="ab-skip">Skip the puzzle</button></div>
+<dialog class="ab-geo" id="ab-geo" aria-labelledby="ab-gq">
+  <div class="ab-gh"><div class="ab-gr" id="ab-gr">Round 1 of 3</div><h3 class="ab-gq" id="ab-gq">Where is Havana, Cuba?</h3><div class="ab-gs">Traveler IQ<b id="ab-gscore">0</b></div></div>
+  <div class="ab-map" id="ab-map"><svg viewBox="0 0 1000 394" role="img" aria-label="World map. Click to place your guess"><g id="ab-land"></g><g id="ab-marks"></g></svg>
+    <div class="ab-res" id="ab-res" hidden></div></div>
+  <div class="ab-gf"><span id="ab-gfoot">Click the map to drop your pin</span><button type="button" id="ab-skip">Skip the game</button></div>
+
 </dialog>
 <script>
 (function(){
   var hero=document.getElementById('ab-hero'),box=document.getElementById('ab-files'),go=document.getElementById('ab-go');if(!box)return;
   var files=[].slice.call(box.querySelectorAll('.ab-file'));
-  var dial=document.getElementById('ab-dial'),wh=document.getElementById('ab-wh'),cur=null,code=[],val=[],done=[],tries=0;
-  function draw(){wh.innerHTML='';for(var i=0;i<4;i++)(function(i){var w=document.createElement('div');w.className='ab-w';w.innerHTML='<button type="button" aria-label="Digit '+(i+1)+' up">&#9650;</button><div class="ab-d" aria-live="polite">'+val[i]+'</div><button type="button" aria-label="Digit '+(i+1)+' down">&#9660;</button><div class="ab-h"></div>';var b=w.querySelectorAll('button');b[0].onclick=function(){step(i,1)};b[1].onclick=function(){step(i,-1)};b[0].disabled=b[1].disabled=!!done[i];if(done[i]){var h=w.querySelector('.ab-h');h.textContent='\u2713';h.className='ab-h ok'}wh.appendChild(w)})(i)}
-  function step(i,d){val[i]=(val[i]+d+10)%10;wh.children[i].querySelector('.ab-d').textContent=val[i];wh.children[i].querySelector('.ab-h').textContent=''}
-  function ask(f,scroll){if(f.dataset.open==='true')return;cur={f:f,scroll:scroll};code=[0,0,0,0].map(function(){return Math.floor(Math.random()*10)});val=[0,0,0,0];done=[false,false,false,false];tries=0;document.getElementById('ab-tries').textContent='Tries: 0';document.getElementById('ab-dt').textContent='Crack file '+f.querySelector('.ab-fh b').textContent;draw();dial.showModal()}
-  document.getElementById('ab-try').onclick=function(){tries++;document.getElementById('ab-tries').textContent='Tries: '+tries;var ok=true;for(var i=0;i<4;i++){if(done[i])continue;var h=wh.children[i].querySelector('.ab-h');if(val[i]===code[i]){done[i]=true;h.textContent='\u2713';h.className='ab-h ok';wh.children[i].querySelectorAll('button').forEach(function(b){b.disabled=true})}else{ok=false;h.textContent=code[i]>val[i]?'\u25B2':'\u25BC'}}if(ok)finish();else{dial.classList.remove('shake');void dial.offsetWidth;dial.classList.add('shake')}};
-  function finish(){dial.close();open(cur.f,cur.scroll)}
+  var geo=document.getElementById('ab-geo'),R=[{n:'Havana, Cuba',la:23.1136,lo:-82.3666,f:'Havana is where I am from'},{n:'Seoul, South Korea',la:37.5665,lo:126.978,f:'Seoul is home to Com2uS, my former company'},{n:'Madison, Wisconsin',la:43.0731,lo:-89.4012,f:'Madison is home to PerBlue, where I lead product'}],rd=0,score=0,placed=false,landDone=false,svg=geo.querySelector('svg'),marks=document.getElementById('ab-marks'),NS='http://www.w3.org/2000/svg';
+  function pt(lo,la){return[(lo+180)*1000/360,(84-la)*1000/360]}
+  function km(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return Math.round(12742*Math.asin(Math.sqrt(h)))}
+  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);marks.appendChild(e);return e}
+  function nextRound(){for(var r=0;r<3;r++)if(files[r*2].dataset.open!=='true'||files[r*2+1].dataset.open!=='true')return r;return -1}
+  function ask(f,scroll){var r=nextRound();if(r<0)return;rd=r;cur={scroll:scroll};if(r===0)score=0;
+    if(landDone)start();else fetch('assets/world.json').then(function(x){return x.json()}).then(function(a){document.getElementById('ab-land').innerHTML=a.map(function(d){return '<path d="'+d+'"/>'}).join('');landDone=true;start()}).catch(function(){finish()});}
+  var cur=null;
+  function start(){placed=false;marks.innerHTML='';var q=R[rd];document.getElementById('ab-res').hidden=true;document.getElementById('ab-gr').textContent='Round '+(rd+1)+' of 3';document.getElementById('ab-gq').textContent='Where is '+q.n+'?';document.getElementById('ab-gscore').textContent=score;document.getElementById('ab-gfoot').textContent='Click the map to drop your pin';if(!geo.open)geo.showModal()}
+  svg.addEventListener('click',function(e){if(placed)return;placed=true;var b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1000,y=(e.clientY-b.top)/b.height*394,lo=x*360/1000-180,la=84-y*360/1000,q=R[rd],t=pt(q.lo,q.la),d=km(la,lo,q.la,q.lo),p=Math.max(0,Math.round(1000-d/10));score+=p;
+    mk('line',{class:'ab-ln',x1:x,y1:y,x2:t[0],y2:t[1]});mk('circle',{class:'ab-tg',cx:t[0],cy:t[1],r:6});mk('circle',{class:'ab-pin',cx:x,cy:y,r:6});
+    var res=document.getElementById('ab-res'),last=rd===2;res.hidden=false;res.style.left=t[0]<500?'auto':'14px';res.style.right=t[0]<500?'14px':'auto';res.innerHTML='<small>You clicked '+d.toLocaleString()+' km from</small><b>'+q.n+'</b><div class="ab-fd" id="ab-fd" style="margin-top:.5rem"></div><div class="ab-pts">+'+p+' pts</div><button type="button" class="ab-gnext" id="ab-gnext">Unlock 2 files</button>';
+    var fd=document.getElementById('ab-fd'),str=String(d).split('').map(function(c){return '<i>'+c+'</i>'}).join('')+'<span>km</span>';fd.innerHTML=str;
+    document.getElementById('ab-gscore').textContent=score;document.getElementById('ab-gfoot').textContent=q.f;
+    document.getElementById('ab-gnext').onclick=finish;document.getElementById('ab-gnext').focus()});
+  function finish(){if(geo.open)geo.close();var r=nextRound();if(r<0)return;open(files[r*2]);open(files[r*2+1],!!(cur&&cur.scroll))}
   document.getElementById('ab-skip').onclick=finish;
   function sync(){var n=files.filter(function(f){return f.dataset.open==='true'}).length;hero.style.setProperty('--p',n/files.length);document.getElementById('ab-fill').style.width=(n/files.length*100)+'%';document.getElementById('ab-count').textContent=n===files.length?'Case closed':n+' of '+files.length+' files open';go.disabled=n===files.length;if(n===files.length)go.firstChild.textContent='Case closed ';}
   function open(f,scroll){if(f.dataset.open==='true')return;f.dataset.open='true';f.querySelector('.ab-real').removeAttribute('inert');f.querySelector('.ab-btn').tabIndex=-1;if(typeof _clickSound==='function')_clickSound();sync();if(scroll)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});}
@@ -3093,6 +3109,7 @@ function switchPage(name){
   document.querySelectorAll('.page[role=main]').forEach(p=>p.removeAttribute('role'));
   const _pg=document.getElementById('page-'+name);_pg.classList.add('active');_pg.setAttribute('role','main');
   const _nb=document.querySelector('[data-page="'+name+'"]'); if(_nb) _nb.classList.add('active');
+  {const g=_nb&&_nb.closest('.nav-group'),b=g&&g.querySelector('.nav-group-btn'),e=document.getElementById('brand-sec');if(e)e.textContent=name==='home'?'':b?'/ '+b.textContent.trim():name==='about'?'/ About':''}
   document.querySelectorAll('.nav-group').forEach(g=>g.classList.toggle('has-active',!!g.querySelector('.nav-item.active')));
   closeNavMenus();
   window.scrollTo(0,0);
