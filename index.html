@@ -6975,14 +6975,16 @@ buildIndex();
     // pin the screen's top-left to the viewport's: the desktop inside is laid out from that corner, so icons and windows land exactly where they were
     scene.style.transformOrigin=(r.left-sr.left)+'px '+(r.top-sr.top)+'px';
     return 'translate('+(-r.left)+'px,'+(-r.top)+'px) scale('+s+')';};
-  const EASE='transform .95s cubic-bezier(.65,0,.25,1)', SOFT='transform .6s cubic-bezier(.22,1,.36,1)';
+  const EASE='transform .95s cubic-bezier(.65,0,.25,1)', SOFT='transform .85s cubic-bezier(.32,.72,0,1)';
   function enter(cb){
     if(busy||inside()) return;
     if(!mobile()){ // slight zoom, the page stays visible
-      const lr=$('lt-scene').querySelector('.laptop').getBoundingClientRect();
-      zs=Math.max(1,Math.min(1.2,(innerHeight-62-24)/lr.height,(innerWidth-24)/lr.width));
-      body.classList.add('lt-soft'); scene.style.transformOrigin='50% 50%'; scene.style.transition=still()?'none':SOFT; scene.style.transform='scale('+zs+')';
-      if(cb) setTimeout(cb,still()?0:350); return;
+      // grow around the screen's centre and settle it mid-viewport (the laptop base may slide off the bottom)
+      const r=screen.getBoundingClientRect(), sr=scene.getBoundingClientRect(), top=62, cx=r.left+r.width/2, cy=r.top+r.height/2;
+      zs=Math.max(1,Math.min(1.5,(innerWidth*.9)/r.width,(innerHeight-top-28)/r.height));
+      const tx=innerWidth/2-cx, ty=top+(innerHeight-top)/2-cy;
+      body.classList.add('lt-soft'); scene.style.transformOrigin=(cx-sr.left)+'px '+(cy-sr.top)+'px'; scene.style.transition=still()?'none':SOFT; scene.style.transform='translate('+tx+'px,'+ty+'px) scale('+zs+')';
+      if(cb) setTimeout(cb,still()?0:450); return;
     }
     busy=true;
     const done=()=>{const u0=uPx(); body.classList.add('lt-in'); scaleWins(uPx()/u0); busy=false; if(cb) setTimeout(cb,0);};
