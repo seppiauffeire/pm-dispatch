@@ -48,7 +48,7 @@ body{font:15px/1.5 'Inter Tight',Inter,system-ui,sans-serif;background:var(--bg)
 h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.045em;line-height:1.04;font-weight:700}
 h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600;margin-bottom:10px}
 .sub{color:var(--mut);margin:8px 0 20px;max-width:62ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.card{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
 .row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
 .kpi b{display:block;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1;font-weight:700}
 .kpi span{color:var(--mut);font-size:.82rem}
