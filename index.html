@@ -1278,6 +1278,21 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
 .ab-ns{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}.ab-n b{display:block;font-family:var(--display);font-size:2.2rem;letter-spacing:-.05em;line-height:1;color:var(--t1)}.ab-n span{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--t3)}
 @media(max-width:820px){.ab-hero{grid-template-columns:1fr}.ab-img{order:-1}}
 @media(prefers-reduced-motion:reduce){.ab-red i,.ab-real,.ab-img img,.ab-bar i{transition:none}}
+.ab-dial{border:1px solid var(--border2);background:var(--bg2);color:var(--t1);border-radius:22px;padding:1.6rem 1.7rem 1.4rem;width:min(92vw,380px);margin:auto}
+.ab-dial::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.ab-dial h3{font-family:var(--display);font-size:1.25rem;letter-spacing:-.03em;margin:.2rem 0 .3rem}
+.ab-dial p{font-size:.85rem;color:var(--t2);margin-bottom:1.2rem}
+.ab-wh{display:flex;gap:10px;justify-content:center}
+.ab-w{display:flex;flex-direction:column;align-items:center;gap:6px;width:58px}
+.ab-w button{width:100%;height:30px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--t1);cursor:pointer;font-size:.8rem}
+.ab-w button:disabled{opacity:.3;cursor:default}
+.ab-d{width:100%;height:64px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border2);font:700 2rem var(--mono);background:var(--bg)}
+.ab-h{height:18px;font:700 .85rem var(--mono);color:var(--t3)}.ab-h.ok{color:var(--green)}
+.ab-dm{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.78rem;color:var(--t3)}
+.ab-dm button{background:none;border:0;color:var(--t2);cursor:pointer;font:inherit;text-decoration:underline}
+.ab-try{margin-top:1rem;width:100%;font:600 .92rem var(--sans);padding:.7rem;border-radius:99px;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.ab-dial.shake .ab-wh{animation:abSh .3s}@keyframes abSh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.ab-dial.shake .ab-wh{animation:none}}
 /* Nav SVG tab icons */
 .tab-icon-svg{width:15px;height:15px;flex-shrink:0;opacity:0.75}
 .nav-tab.active .tab-icon-svg,.nav-tab:hover .tab-icon-svg{opacity:1}
@@ -2707,14 +2722,28 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
     </div>
 
   </div>
+<dialog class="ab-dial" id="ab-dial" aria-labelledby="ab-dt">
+  <h3 id="ab-dt">Crack the code</h3>
+  <p>Turn each dial to the right digit. After a try, an arrow shows whether it should go higher or lower</p>
+  <div class="ab-wh" id="ab-wh"></div>
+  <button type="button" class="ab-try" id="ab-try">Try code</button>
+  <div class="ab-dm"><span id="ab-tries">Tries: 0</span><button type="button" id="ab-skip">Skip the puzzle</button></div>
+</dialog>
 <script>
 (function(){
   var hero=document.getElementById('ab-hero'),box=document.getElementById('ab-files'),go=document.getElementById('ab-go');if(!box)return;
   var files=[].slice.call(box.querySelectorAll('.ab-file'));
+  var dial=document.getElementById('ab-dial'),wh=document.getElementById('ab-wh'),cur=null,code=[],val=[],done=[],tries=0;
+  function draw(){wh.innerHTML='';for(var i=0;i<4;i++)(function(i){var w=document.createElement('div');w.className='ab-w';w.innerHTML='<button type="button" aria-label="Digit '+(i+1)+' up">&#9650;</button><div class="ab-d" aria-live="polite">'+val[i]+'</div><button type="button" aria-label="Digit '+(i+1)+' down">&#9660;</button><div class="ab-h"></div>';var b=w.querySelectorAll('button');b[0].onclick=function(){step(i,1)};b[1].onclick=function(){step(i,-1)};b[0].disabled=b[1].disabled=!!done[i];if(done[i]){var h=w.querySelector('.ab-h');h.textContent='\u2713';h.className='ab-h ok'}wh.appendChild(w)})(i)}
+  function step(i,d){val[i]=(val[i]+d+10)%10;wh.children[i].querySelector('.ab-d').textContent=val[i];wh.children[i].querySelector('.ab-h').textContent=''}
+  function ask(f,scroll){if(f.dataset.open==='true')return;cur={f:f,scroll:scroll};code=[0,0,0,0].map(function(){return Math.floor(Math.random()*10)});val=[0,0,0,0];done=[false,false,false,false];tries=0;document.getElementById('ab-tries').textContent='Tries: 0';document.getElementById('ab-dt').textContent='Crack file '+f.querySelector('.ab-fh b').textContent;draw();dial.showModal()}
+  document.getElementById('ab-try').onclick=function(){tries++;document.getElementById('ab-tries').textContent='Tries: '+tries;var ok=true;for(var i=0;i<4;i++){if(done[i])continue;var h=wh.children[i].querySelector('.ab-h');if(val[i]===code[i]){done[i]=true;h.textContent='\u2713';h.className='ab-h ok';wh.children[i].querySelectorAll('button').forEach(function(b){b.disabled=true})}else{ok=false;h.textContent=code[i]>val[i]?'\u25B2':'\u25BC'}}if(ok)finish();else{dial.classList.remove('shake');void dial.offsetWidth;dial.classList.add('shake')}};
+  function finish(){dial.close();open(cur.f,cur.scroll)}
+  document.getElementById('ab-skip').onclick=finish;
   function sync(){var n=files.filter(function(f){return f.dataset.open==='true'}).length;hero.style.setProperty('--p',n/files.length);document.getElementById('ab-fill').style.width=(n/files.length*100)+'%';document.getElementById('ab-count').textContent=n===files.length?'Case closed':n+' of '+files.length+' files open';go.disabled=n===files.length;if(n===files.length)go.firstChild.textContent='Case closed ';}
   function open(f,scroll){if(f.dataset.open==='true')return;f.dataset.open='true';f.querySelector('.ab-real').removeAttribute('inert');f.querySelector('.ab-btn').tabIndex=-1;if(typeof _clickSound==='function')_clickSound();sync();if(scroll)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});}
-  box.addEventListener('click',function(e){var f=e.target.closest('.ab-file');if(f&&!e.target.closest('a'))open(f)});
-  go.addEventListener('click',function(){var f=files.filter(function(x){return x.dataset.open!=='true'})[0];if(f)open(f,true)});
+  box.addEventListener('click',function(e){var f=e.target.closest('.ab-file');if(f&&!e.target.closest('a'))ask(f)});
+  go.addEventListener('click',function(){var f=files.filter(function(x){return x.dataset.open!=='true'})[0];if(f)ask(f,true)});
 })();
 </script>
 </div>
