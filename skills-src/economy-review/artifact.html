@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Economy review</title><style>{{STYLE}}</style></head><body><div class="wrap" id="app"></div>
+<script type="application/json" id="data">
+{"title":"Gem economy: are we inflating?","currency":"gems","medianBalance":4000,"p90Balance":21000,"arpdau":0.14,
+"sources":[{"name":"Daily login","perDay":40},{"name":"Quests","perDay":90},{"name":"PvP rewards","perDay":60},{"name":"Event rewards","perDay":45},{"name":"IAP purchases","perDay":25}],
+"sinks":[{"name":"Hero summons","perDay":70},{"name":"Energy refills","perDay":35},{"name":"Cosmetics","perDay":20},{"name":"Guild donations","perDay":15}],
+"levers":[{"lever":"Add a gem-priced limited cosmetic each week","effect":"Pulls about 30 gems per active player per day","risk":"Feels like a second paywall if priced too high"},
+{"lever":"Cut quest gem rewards by 20%","effect":"Reduces faucet by 18 gems per day","risk":"Players read it as a nerf: announce with a compensating event"},
+{"lever":"Raise summon pity cost gradually","effect":"Raises sink per summon without touching rewards","risk":"Heavy spenders notice first"}]}
+</script>{{FOOT}}
+<script>
+var sum=function(a){return a.reduce(function(t,x){return t+x.perDay},0)},src=sum(D.sources),snk=sum(D.sinks),net=src-snk,mx=Math.max(src,snk),cur=esc(D.currency);
+var ratio=snk/src,v=ratio<.7?['Inflating',"bad"]:ratio<.9?['Leaning to hoard','warn']:ratio<=1.1?['Balanced','good']:['Starved','warn'];
+var list=function(a,tot){return a.slice().sort(function(x,y){return y.perDay-x.perDay}).map(function(x){return'<tr><td>'+esc(x.name)+'</td><td class="num">'+x.perDay+'</td><td style="width:40%"><div class="bar"><i style="width:'+x.perDay/tot*100+'%"></i></div></td><td class="num mut">'+Math.round(x.perDay/tot*100)+'%</td></tr>'}).join('')};
+$('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">Average '+cur+' per active player per day.</p>'+
+'<div class="row"><div class="card kpi"><b class="'+v[1]+'">'+v[0]+'</b><span>sinks absorb '+Math.round(ratio*100)+'% of what players earn</span></div><div class="card kpi"><b>'+(net>0?'+':'')+net+'</b><span>net '+cur+' per day</span></div>'+(net>0&&D.medianBalance?'<div class="card kpi"><b>'+Math.round(D.medianBalance/net)+' days</b><span>until the median balance doubles ('+D.medianBalance.toLocaleString()+' now, p90 '+(D.p90Balance||0).toLocaleString()+')</span></div>':'')+'</div>'+
+'<div class="row"><div class="card"><h2>Sources: '+src+' per day</h2><table>'+list(D.sources,src)+'</table></div><div class="card"><h2>Sinks: '+snk+' per day</h2><table>'+list(D.sinks,snk)+'</table></div></div>'+
+'<div class="card"><h2>Levers to rebalance</h2><table><tr><th>Lever</th><th>Effect</th><th>Risk</th></tr>'+D.levers.map(function(l){return'<tr><td><b>'+esc(l.lever)+'</b></td><td>'+esc(l.effect)+'</td><td class="mut">'+esc(l.risk)+'</td></tr>'}).join('')+'</table></div>';
+</script></body></html>

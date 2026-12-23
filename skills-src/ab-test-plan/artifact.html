@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A/B test plan</title><style>{{STYLE}}</style></head><body><div class="wrap" id="app"></div>
+<script type="application/json" id="data">
+{"title":"Shorter tutorial: does it lift D1 retention?","hypothesis":"Cutting the tutorial from 9 steps to 5 will raise D1 retention because fewer players quit before the first battle.","metric":"D1 retention","type":"conversion","baseline":0.38,"mde":0.05,"alpha":0.05,"power":0.8,"dailyTraffic":6000,"variants":2,
+"guardrails":["Tutorial completion rate","D7 retention","Day-1 revenue per install"],
+"decision":{"ship":"D1 lifts by at least 5% relative and no guardrail drops more than 2%","hold":"Result is inside the noise: extend only if the plan allows, else call it a tie","kill":"D1 drops, or any guardrail falls more than 2%"},
+"risks":["Install quality shifts mid-test (a UA campaign starts)","Peeking before the planned end date"]}
+</script>{{FOOT}}
+<script>
+function cdf(z){var t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function zq(p){var lo=-8,hi=8,m;for(var i=0;i<60;i++){m=(lo+hi)/2;cdf(m)<p?lo=m:hi=m}return m}
+function need(mde){var za=zq(1-D.alpha/(2*Math.max(1,D.variants-1))),zb=zq(D.power),k=1;
+ if(D.type==='mean'){var d=D.baseline*mde;return Math.ceil(2*Math.pow(za+zb,2)*D.sd*D.sd/(d*d)*k)}
+ var p1=D.baseline,p2=Math.min(.999,p1*(1+mde));return Math.ceil(Math.pow(za+zb,2)*(p1*(1-p1)+p2*(1-p2))/Math.pow(p2-p1,2)*k)}
+function days(n){return Math.max(7,Math.ceil(n*D.variants/D.dailyTraffic/7)*7)}
+var n=need(D.mde),dd=days(n),pct=function(x){return(x*100).toFixed(1)+'%'};
+var sens=[.5,.75,1,1.5,2].map(function(f){var m=D.mde*f,nn=need(m);return'<tr'+(f===1?' style="font-weight:700"':'')+'><td>'+pct(m)+' relative'+(f===1?' (plan)':'')+'</td><td class="num">'+nn.toLocaleString()+'</td><td class="num">'+days(nn)+' days</td></tr>'}).join('');
+$('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+esc(D.hypothesis)+'</p>'+
+'<div class="row"><div class="card kpi"><b>'+n.toLocaleString()+'</b><span>users per variant</span></div><div class="card kpi"><b>'+dd+' days</b><span>run time, rounded to full weeks</span></div><div class="card kpi"><b>'+(n*D.variants).toLocaleString()+'</b><span>users in total ('+D.variants+' variants)</span></div></div>'+
+'<div class="card"><h2>Setup</h2><table><tr><td>Primary metric</td><td><b>'+esc(D.metric)+'</b></td></tr><tr><td>Baseline</td><td>'+(D.type==='mean'?D.baseline+' (sd '+D.sd+')':pct(D.baseline))+'</td></tr><tr><td>Smallest effect worth detecting</td><td>'+pct(D.mde)+' relative</td></tr><tr><td>Confidence / power</td><td>'+pct(1-D.alpha)+' / '+pct(D.power)+'</td></tr><tr><td>Eligible traffic</td><td>'+D.dailyTraffic.toLocaleString()+' per day</td></tr></table></div>'+
+'<div class="card"><h2>If you can detect a different effect</h2><table><tr><th>Effect</th><th class="num">Per variant</th><th class="num">Time</th></tr>'+sens+'</table></div>'+
+'<div class="row"><div class="card"><h2>Guardrails</h2><ul class="clean">'+D.guardrails.map(function(g){return'<li>'+esc(g)+'</li>'}).join('')+'</ul></div><div class="card"><h2>Decision rule</h2><ul class="clean"><li><span class="pill good">Ship</span> '+esc(D.decision.ship)+'</li><li><span class="pill warn">Hold</span> '+esc(D.decision.hold)+'</li><li><span class="pill bad">Kill</span> '+esc(D.decision.kill)+'</li></ul></div></div>'+
+'<div class="card"><h2>Risks</h2><ul class="clean">'+D.risks.map(function(g){return'<li>'+esc(g)+'</li>'}).join('')+'</ul></div>';
+</script></body></html>

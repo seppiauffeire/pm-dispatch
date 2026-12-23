@@ -1,0 +1,102 @@
+[
+ {
+  "slug": "rice-prioritization",
+  "title": "RICE Prioritization",
+  "tagline": "Score a backlog and get a ranked board with do-now, next and later tiers",
+  "audience": [
+   "PM",
+   "Designers"
+  ],
+  "tags": [
+   "prioritization",
+   "backlog",
+   "planning"
+  ],
+  "useWhen": "you have a list of ideas, features or tickets and need to decide what to build first",
+  "words": 649
+ },
+ {
+  "slug": "ab-test-plan",
+  "title": "A/B Test Plan",
+  "tagline": "Sample size, run time, guardrails and a decision rule written before you launch",
+  "audience": [
+   "PM",
+   "Live Ops",
+   "Monetization"
+  ],
+  "tags": [
+   "experiments",
+   "statistics",
+   "sample size"
+  ],
+  "useWhen": "you are about to run an experiment and want a plan you can defend before any data comes in",
+  "words": 736
+ },
+ {
+  "slug": "liveops-calendar",
+  "title": "Live-Ops Calendar",
+  "tagline": "A lane-by-lane plan of events, offers and content that flags collisions and quiet weeks",
+  "audience": [
+   "Live Ops",
+   "PM",
+   "Monetization"
+  ],
+  "tags": [
+   "events",
+   "calendar",
+   "offers"
+  ],
+  "useWhen": "you are planning the next weeks or months of events, offers, content drops and marketing",
+  "words": 647
+ },
+ {
+  "slug": "economy-review",
+  "title": "Economy Review",
+  "tagline": "Sources versus sinks for a soft currency, with a verdict and levers to rebalance",
+  "audience": [
+   "Monetization",
+   "Live Ops",
+   "PM"
+  ],
+  "tags": [
+   "economy",
+   "currency",
+   "inflation"
+  ],
+  "useWhen": "players hoard or run out of a currency, or you are about to change rewards or prices",
+  "words": 639
+ },
+ {
+  "slug": "retention-diagnosis",
+  "title": "Retention Diagnosis",
+  "tagline": "Find where a retention drop comes from: curves, segments and ranked hypotheses with a next test",
+  "audience": [
+   "PM",
+   "Live Ops",
+   "Monetization"
+  ],
+  "tags": [
+   "retention",
+   "analytics",
+   "diagnosis"
+  ],
+  "useWhen": "a retention number moved and you need to find out why before acting",
+  "words": 718
+ },
+ {
+  "slug": "design-brief",
+  "title": "Design Brief",
+  "tagline": "A one-page brief with problem, goals, metrics, scope, risks and open questions",
+  "audience": [
+   "Designers",
+   "PM"
+  ],
+  "tags": [
+   "brief",
+   "scope",
+   "alignment"
+  ],
+  "useWhen": "you are kicking off a design or product piece of work and the team needs one shared page",
+  "words": 753
+ }
+]
