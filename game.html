@@ -249,9 +249,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 </head>
 <body>
 
-<div id="sticky-header" style="position:sticky;top:0;z-index:100">
+<pmd-nav section="Games" current="game" fixed-dark></pmd-nav>
+<div id="sticky-header" style="position:sticky;top:62px;z-index:100">
 <nav class="gnav" style="position:static">
-  <a href="/" class="gnav-back"><b>PM Dispatch</b><span>/ Games</span></a>
+  <span></span>
   <h1 class="gnav-title">SHIP IT: PM IDLE</h1>
   <div class="gnav-right">
     <div class="gnav-save" id="save-ind">● autosave on</div>
@@ -3474,5 +3475,6 @@ updateUI();
   }).observe(ov,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<script src="/assets/nav.js"></script>
 </body>
 </html>
