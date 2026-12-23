@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retention diagnosis</title><style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#636366;--line:#e5e5ea;--acc:#1d1d1f;--on:#fff;--soft:#f0f0f2;--good:#17803f;--bad:#c9302c;--warn:#a96a00}
+:root[data-t=dark]{--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 'Inter Tight',Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:clamp(14px,3vw,28px);letter-spacing:-.01em}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.045em;line-height:1.04;font-weight:700}
+h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600;margin-bottom:10px}
+.sub{color:var(--mut);margin:8px 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.kpi b{display:block;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1;font-weight:700}
+.kpi span{color:var(--mut);font-size:.82rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.good{color:var(--good)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+ul.clean{list-style:none}ul.clean li{padding:7px 0;border-bottom:1px solid var(--line)}ul.clean li:last-child{border:0}
+.mut{color:var(--mut)}
+.foot{max-width:980px;margin:22px auto 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:.8rem}
+.foot a{color:var(--ink)}.foot button{margin-left:auto;font:inherit;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+@media print{.foot button{display:none}body{padding:0}}svg text{fill:var(--mut);font:11px 'Inter Tight',system-ui,sans-serif}</style></head><body><div class="wrap" id="app"></div>
+<script type="application/json" id="data">
+{"title":"Why D7 fell from 18% to 14%","verdict":"The drop is concentrated in players who joined after the v2.4 tutorial change. Fix onboarding before touching the economy.",
+"benchmark":{"d1":40,"d7":18,"d30":7},
+"cohorts":[{"label":"Before v2.4 (Sep)","d1":41,"d7":18,"d30":7},{"label":"After v2.4 (Oct)","d1":39,"d7":14,"d30":5}],
+"segments":[{"name":"Organic","share":38,"d1":42,"d7":17,"d30":7},{"name":"Paid, new tutorial","share":47,"d1":36,"d7":11,"d30":3},{"name":"Returners","share":15,"d1":55,"d7":30,"d30":16}],
+"hypotheses":[{"h":"New tutorial drops players before the first guild invite","evidence":"D1 is flat but D3 to D7 falls only in the new-tutorial cohort","confidence":"High","test":"Ship the old tutorial to 20% of new installs for 2 weeks"},
+{"h":"Paid traffic quality changed","evidence":"CPI dropped 22% the same week","confidence":"Medium","test":"Compare organic cohorts before and after; check by campaign"},
+{"h":"Event fatigue","evidence":"No change in event participation","confidence":"Low","test":"None for now"}]}
+</script><footer class="foot"><span>Made with PM Dispatch Skills</span><a href="https://www.pmdispatch.com/skills.html" target="_blank" rel="noopener">pmdispatch.com/skills</a><button type="button" onclick="dl()">Download HTML</button></footer>
+<script>
+(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.t=t;})();
+function dl(){var h='<!doctype html>\n'+document.documentElement.outerHTML,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=(document.title||'artifact').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();}
+var $=function(s,r){return(r||document).querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},D=JSON.parse(document.getElementById('data').textContent);
+</script>
+<script>
+var X=[1,7,30],K=['d1','d7','d30'],W=560,H=240,P=34,mx=Math.max.apply(null,D.cohorts.map(function(c){return c.d1}).concat([D.benchmark.d1]))*1.1;
+var px=function(i){return P+i*(W-2*P)/2},py=function(v){return H-P-v/mx*(H-2*P)},path=function(o){return K.map(function(k,i){return(i?'L':'M')+px(i)+','+py(o[k])}).join('')};
+var gray=['#8e8e93','#c7c7cc'],svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+
+[0,10,20,30,40].filter(function(v){return v<=mx}).map(function(v){return'<line x1="'+P+'" x2="'+(W-P)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="var(--line)"/><text x="4" y="'+(py(v)+4)+'">'+v+'%</text>'}).join('')+
+X.map(function(d,i){return'<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle">D'+d+'</text>'}).join('')+
+'<path d="'+path(D.benchmark)+'" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="2"/>'+
+D.cohorts.map(function(c,i){var last=i===D.cohorts.length-1,col=last?'var(--acc)':'var(--mut)';return'<path d="'+path(c)+'" fill="none" stroke="'+col+'" stroke-width="'+(last?3:2)+'" opacity="'+(last?1:.55)+'"/>'+K.map(function(k,j){return'<circle cx="'+px(j)+'" cy="'+py(c[k])+'" r="4" fill="'+col+'"/>'}).join('')}).join('')+'</svg>';
+var b=D.benchmark,worst=D.segments.slice().sort(function(a,c){return(a.d7-b.d7)-(c.d7-b.d7)})[0];
+var dl=function(v,r){var d=v-r;return'<span class="'+(d<0?'bad':d>0?'good':'mut')+'">'+(d>0?'+':'')+d+'</span>'};
+$('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+esc(D.verdict)+'</p>'+
+'<div class="card"><h2>Retention curves</h2>'+svg+'<p class="mut" style="font-size:.8rem">Dashed: benchmark. '+D.cohorts.map(function(c){return esc(c.label)}).join(' · ')+' (latest is solid).</p></div>'+
+'<div class="card"><h2>By segment (vs benchmark)</h2><table><tr><th>Segment</th><th class="num">Share</th><th class="num">D1</th><th class="num">D7</th><th class="num">D30</th></tr>'+D.segments.map(function(s){return'<tr'+(s===worst?' style="font-weight:700"':'')+'><td>'+esc(s.name)+(s===worst?' <span class="pill bad">biggest gap</span>':'')+'</td><td class="num">'+s.share+'%</td>'+K.map(function(k){return'<td class="num">'+s[k]+'% '+dl(s[k],b[k])+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
+'<div class="card"><h2>Hypotheses, strongest first</h2><table><tr><th>Hypothesis</th><th>Evidence</th><th>Confidence</th><th>Next test</th></tr>'+D.hypotheses.map(function(h){return'<tr><td><b>'+esc(h.h)+'</b></td><td>'+esc(h.evidence)+'</td><td><span class="pill '+(h.confidence==='High'?'good':h.confidence==='Medium'?'warn':'')+'">'+esc(h.confidence)+'</span></td><td>'+esc(h.test)+'</td></tr>'}).join('')+'</table></div>';
+</script></body></html>
