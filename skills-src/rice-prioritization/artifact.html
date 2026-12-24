@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RICE prioritization</title><style>{{STYLE}}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Q1 backlog: what to build first","context":"Mid-core RPG, 220k DAU. Goal this quarter: lift D7 retention.","items":[
+{"title":"Q1 Backlog: What to Build First","context":"Mid-core RPG, 220k DAU. Goal this quarter: lift D7 retention","items":[
 {"name":"Guild chat rework","reach":60000,"impact":2,"confidence":70,"effort":4,"note":"Guild members retain 2x; chat is the top complaint"},
 {"name":"New-player day-3 reward","reach":90000,"impact":1,"confidence":80,"effort":1,"note":"Cheap; targets the D3 drop"},
 {"name":"Battle pass v2","reach":150000,"impact":1,"confidence":50,"effort":6,"note":"Revenue play, retention effect unproven"},
 {"name":"Tutorial skip for returners","reach":25000,"impact":0.5,"confidence":90,"effort":0.5,"note":"Small but nearly free"},
 {"name":"PvP ranked season","reach":40000,"impact":3,"confidence":40,"effort":8,"note":"Big bet, thin evidence"}],
-"notes":["Reach = players per quarter. Impact: 0.25 minimal, 0.5 low, 1 medium, 2 high, 3 massive. Effort in person-months."]}
+"notes":["Reach = players per quarter. Impact: 0.25 minimal, 0.5 low, 1 medium, 2 high, 3 massive. Effort in person-months"]}
 </script>{{FOOT}}
 <script>
 var it=D.items.map(function(x){x.score=x.reach*x.impact*(x.confidence/100)/x.effort;return x}).sort(function(a,b){return b.score-a.score}),mx=it[0].score;

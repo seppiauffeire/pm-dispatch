@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills for product, design and live-ops people | PM Dispatch</title>
-<meta name="description" content="Free skills for your own LLM. Download a skill, add it to Claude, ChatGPT or Cursor, and get a shareable artifact: prioritization boards, A/B test plans, live-ops calendars, economy reviews and more.">
+<meta name="description" content="Free skills for your own LLM. Download a skill, add it to Claude, ChatGPT or Cursor, and get a shareable artifact: prioritization boards, A/B test plans, live-ops calendars, economy reviews, gacha audits, playable prototypes and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,9 @@ h1 sup{font-size:.28em;font-weight:500;color:var(--mut);letter-spacing:0;vertica
 .pv{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:17px;background:var(--bg);--s:.34}
 .pv iframe{position:absolute;left:0;top:0;width:1000px;height:625px;border:0;transform-origin:0 0;transform:scale(var(--s));pointer-events:none;transition:opacity .4s;opacity:0}
 .pv iframe.on{opacity:1}
+.pv.clean{background:var(--m)}.pv.clean iframe{left:9%;top:11%;height:680px;transform:scale(calc(var(--s)*.82));box-shadow:0 14px 44px rgba(0,0,0,.28)}
+.looks{display:flex;gap:4px;margin-right:auto}.stage .acts{align-items:center;flex-wrap:wrap}.looks button{font:inherit;font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:99px;border:0;background:var(--soft);color:var(--sec);cursor:pointer}.looks button[aria-pressed=true]{background:var(--btn);color:var(--on)}
+.ask{max-height:none;margin-bottom:10px}
 .card h3{font-size:1.2rem;letter-spacing:-.03em;margin:14px 10px 2px}
 .card p{margin:0 10px;color:var(--mut);font-size:.92rem;line-height:1.4}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 10px 0}
@@ -94,36 +97,45 @@ var INSTALL={
  'Claude Code':{steps:['Download <code>SKILL.md</code>.','Save it as <code>.claude/skills/{slug}/SKILL.md</code> in your project, or in <code>~/.claude/skills/</code> for every project.','Ask for the task. The artifact is written to a file you can open or commit.'],tip:'Good for keeping artifacts in the repo next to the work.'}};
 function theme(){document.body.classList.toggle('dark',dark)}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
-function pv(slug){return'<div class="pv"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="" src="skills/'+slug+'/artifact.html?theme='+(dark?'dark':'light')+'"></iframe></div>'}
+var LOOKS=[['glass','Glass'],['clean','Clean'],['basic','Basic']],MATTE=['#b4f05a','#ff8f63','#78aefc','#f5c542'];
+function file(s,base,ext,look){return'skills/'+s.slug+'/'+base+(look==='basic'?'':'.'+look)+ext}
+function pv(s){return'<div class="pv '+s.look+'" style="--m:'+MATTE[(S.indexOf(s)>>1)%4]+'"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="" src="'+file(s,'artifact','.html',s.look)+'?theme='+(dark?'dark':'light')+'"></iframe></div>'}
 function fit(){document.querySelectorAll('.pv').forEach(function(p){var f=p.firstChild;p.style.setProperty('--s',p.clientWidth/1000);if(!f.dataset.w){f.dataset.w=1;f.addEventListener('load',function(){f.classList.add('on')});if(f.contentDocument&&f.contentDocument.readyState==='complete')f.classList.add('on')}})}
 function home(){
  document.title='Skills for product, design and live-ops people | PM Dispatch';
  var list=S.filter(function(s){return(filter==='All'||s.audience.indexOf(filter)>-1)&&(!query||(s.title+' '+s.tagline+' '+s.tags.join(' ')+' '+s.audience.join(' ')).toLowerCase().indexOf(query)>-1)});
- m.innerHTML='<div class="hero"><div><h1>Skills Hub<sup>('+S.length+')</sup></h1><p class="lead">Skills for product, design and live-ops people. Add one to your own LLM and get an artifact you can share, not a wall of text.</p></div><div class="works">Works with <b>Claude, ChatGPT, Cursor</b> &amp; <b>any LLM</b></div></div>'+
+ m.innerHTML='<div class="hero"><div><h1>Skills Hub<sup>('+S.length+')</sup></h1><p class="lead">Skills for product, design and live-ops people. Add one to your own LLM and get an artifact you can share, not a wall of text</p></div><div class="works">Works with <b>Claude, ChatGPT, Cursor</b> &amp; <b>any LLM</b></div></div>'+
  '<div class="bar"><div class="seg" role="group" aria-label="Audience">'+PERSONAS.map(function(p){return'<button type="button" aria-pressed="'+(p===filter)+'" data-f="'+p+'">'+p+'</button>'}).join('')+'</div><span class="count">'+list.length+' skill'+(list.length===1?'':'s')+'</span></div>'+
- (list.length?'<div class="grid">'+list.map(function(s){return'<a class="card" href="#/'+s.slug+'">'+pv(s.slug)+'<h3>'+esc(s.title)+'</h3><p>'+esc(s.tagline)+'</p><div class="tags">'+s.audience.map(function(a){return'<span class="chip">'+esc(a)+'</span>'}).join('')+'</div></a>'}).join('')+'</div>':'<p class="empty">No skill matches. Try another word or clear the filter.</p>')+
- '<div class="steps"><div class="step"><i>01</i><h3>Pick</h3><p>Choose the skill that matches the job.</p></div><div class="step"><i>02</i><h3>Add</h3><p>Download it or copy it into your LLM.</p></div><div class="step"><i>03</i><h3>Ask</h3><p>Give it your numbers. It builds the artifact.</p></div><div class="step"><i>04</i><h3>Share</h3><p>Send the link or the HTML file to your team.</p></div></div>'+
- '<h2 class="s">Questions</h2><div class="faq"><details><summary>Is it free?</summary><p>Yes. Every skill is free, no account needed. Download it, change it, share what you make with it.</p></details><details><summary>Which tools does it work with?</summary><p>Any chat model that can follow written instructions and write HTML. Claude and ChatGPT show the result as a live artifact or canvas. In other tools you save the code block as an HTML file.</p></details><details><summary>Where does my data go?</summary><p>Nowhere on this site. A skill is a text file. Your numbers only go to the LLM you choose, under that tool\'s own privacy terms. The artifacts are static HTML with no tracking.</p></details><details><summary>Why artifacts and not just text?</summary><p>A ranked board, a timeline or a chart is faster to read and easier to forward than a long reply. The numbers are calculated by the page, not by the model, so they do not drift.</p></details></div>';
+ (list.length?'<div class="grid">'+list.map(function(s){return'<a class="card" href="#/'+s.slug+'">'+pv(s)+'<h3>'+esc(s.title)+'</h3><p>'+esc(s.tagline)+'</p><div class="tags">'+s.audience.map(function(a){return'<span class="chip">'+esc(a)+'</span>'}).join('')+'</div></a>'}).join('')+'</div>':'<p class="empty">No skill matches. Try another word or clear the filter.</p>')+
+ '<div class="steps"><div class="step"><i>01</i><h3>Pick</h3><p>Choose the skill that matches the job</p></div><div class="step"><i>02</i><h3>Add</h3><p>Download it or copy it into your LLM</p></div><div class="step"><i>03</i><h3>Ask</h3><p>Give it your numbers. It builds the artifact</p></div><div class="step"><i>04</i><h3>Share</h3><p>Send the link or the HTML file to your team</p></div></div>'+
+ '<h2 class="s">Questions</h2><div class="faq"><details><summary>Is it free?</summary><p>Yes. Every skill is free, no account needed. Download it, change it, share what you make with it</p></details><details><summary>Which tools does it work with?</summary><p>Any chat model that can follow written instructions and write HTML. Claude and ChatGPT show the result as a live artifact or canvas. In other tools you save the code block as an HTML file</p></details><details><summary>Where does my data go?</summary><p>Nowhere on this site. A skill is a text file. Your numbers only go to the LLM you choose, under that tool\'s own privacy terms. The artifacts are static HTML with no tracking</p></details><details><summary>Why artifacts and not just text?</summary><p>A ranked board, a timeline or a chart is faster to read and easier to forward than a long reply. The numbers are calculated by the page, not by the model, so they do not drift</p></details></div>';
  fit();
 }
 function detail(slug){
  var s=S.filter(function(x){return x.slug===slug})[0];if(!s){location.hash='';return}
  document.title=s.title+' skill | PM Dispatch';
- var rel=S.filter(function(x){return x.slug!==slug}).slice(0,3),tabs=Object.keys(INSTALL);
+ var rel=S.filter(function(x){return x.slug!==slug}).slice(0,3),tabs=Object.keys(INSTALL),look=s.look,txt='';
  m.innerHTML='<nav class="crumbs" aria-label="Breadcrumbs"><a href="#/">Skills</a><span>/</span><b>'+esc(s.title)+'</b></nav>'+
- '<div class="stage"><div class="acts"><a href="skills/'+s.slug+'/artifact.html" target="_blank" rel="noopener">Open example full screen ↗</a></div><iframe title="Example output of '+esc(s.title)+'" src="skills/'+s.slug+'/artifact.html?theme='+(dark?'dark':'light')+'"></iframe></div>'+
+ '<div class="stage"><div class="acts"><div class="looks" id="looks" role="group" aria-label="Look">'+LOOKS.map(function(l){return'<button type="button" data-l="'+l[0]+'">'+l[1]+'</button>'}).join('')+'</div><a id="full" target="_blank" rel="noopener">Open example full screen ↗</a></div><iframe id="ex" title="Example output of '+esc(s.title)+'"></iframe></div>'+
  '<section class="panel"><h1>'+esc(s.title)+'</h1><p class="use">Use this skill when '+esc(s.useWhen)+'</p>'+
- '<div class="btns"><a class="b p" id="dl" href="skills/'+s.slug+'/SKILL.md" download="SKILL.md">Download SKILL.md</a><button class="b g" id="cp" type="button">Copy skill</button><a class="b g" href="skills/'+s.slug+'/artifact.html" download="'+s.slug+'-template.html">Download template</a></div>'+
+ '<div class="btns"><a class="b p" id="dl" download="SKILL.md">Download SKILL.md</a><button class="b g" id="cp" type="button">Copy skill</button><a class="b g" id="tp" download="'+s.slug+'-template.html">Download template</a></div><p class="pr" id="lk"></p>'+
  '<div class="lab">Add it to your LLM</div><div class="tabs" id="tabs">'+tabs.map(function(t,i){return'<button type="button" aria-pressed="'+(i===0)+'" data-t="'+t+'">'+t+'</button>'}).join('')+'</div><div id="how"></div>'+
  '<div class="lab">Inside this pack</div><div class="tags" style="margin:0"><span class="chip">SKILL.md</span><span class="chip">artifact template</span><span class="chip">example data</span>'+s.tags.map(function(t){return'<span class="chip">'+esc(t)+'</span>'}).join('')+'</div>'+
- '<div class="lab">Then try</div><div class="pr">“Use the <code>'+s.slug+'</code> skill. Here is my data: …”</div>'+
+ '<div class="lab">'+(s.intake?'What to send it':'Then try')+'</div>'+(s.intake?'<pre class="ask" id="ask">'+esc(s.intake)+'</pre><button class="b g" id="cpa" type="button">Copy questions</button>':'<div class="pr">“Use the <code>'+s.slug+'</code> skill. Here is my data: …”</div>')+
  '<div class="lab">The skill</div><pre id="txt">Loading…</pre></section>'+
- '<h2 class="s">More skills</h2><div class="grid">'+rel.map(function(r){return'<a class="card" href="#/'+r.slug+'">'+pv(r.slug)+'<h3>'+esc(r.title)+'</h3><p>'+esc(r.tagline)+'</p></a>'}).join('')+'</div>';
+ '<h2 class="s">More skills</h2><div class="grid">'+rel.map(function(r){return'<a class="card" href="#/'+r.slug+'">'+pv(r)+'<h3>'+esc(r.title)+'</h3><p>'+esc(r.tagline)+'</p></a>'}).join('')+'</div>';
  function how(t){var i=INSTALL[t];$('#how').innerHTML='<ol class="how">'+i.steps.map(function(x){return'<li>'+x.replace(/\{slug\}/g,s.slug)+'</li>'}).join('')+'</ol><p class="pr">'+i.tip+'</p>'}
  how(tabs[0]);
  $('#tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});how(b.dataset.t)};
- var txt='';fetch('skills/'+s.slug+'/SKILL.md').then(function(r){return r.text()}).then(function(t){txt=t;$('#txt').textContent=t}).catch(function(){$('#txt').textContent='Could not load the skill file.'});
- $('#cp').onclick=function(){if(!txt)return toast('Still loading');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Skill copied')},function(){var r=document.createRange();r.selectNodeContents($('#txt'));var se=getSelection();se.removeAllRanges();se.addRange(r);toast('Press Ctrl C to copy')})};
+ function setLook(l){look=l;txt='';document.querySelectorAll('#looks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  var art=file(s,'artifact','.html',l),md=file(s,'SKILL','.md',l);$('#ex').src=art+'?theme='+(dark?'dark':'light');$('#full').href=$('#tp').href=art;$('#dl').href=md;
+  $('#lk').textContent='Your download uses the '+LOOKS.filter(function(x){return x[0]===l})[0][1]+' look. Switch it above the example';$('#txt').textContent='Loading…';
+  fetch(md).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(look===l&&$('#txt')){txt=t;$('#txt').textContent=t}}).catch(function(){if($('#txt'))$('#txt').textContent='Could not load the skill file'})}
+ $('#looks').onclick=function(e){var b=e.target.closest('button');if(b)setLook(b.dataset.l)};
+ function copy(str,el,ok){(navigator.clipboard?navigator.clipboard.writeText(str):Promise.reject()).then(function(){toast(ok)},function(){var r=document.createRange();r.selectNodeContents(el);var se=getSelection();se.removeAllRanges();se.addRange(r);toast('Press Ctrl C to copy')})}
+ $('#cp').onclick=function(){txt?copy(txt,$('#txt'),'Skill copied'):toast('Still loading')};
+ if(s.intake)$('#cpa').onclick=function(){copy(s.intake,$('#ask'),'Questions copied')};
+ setLook(look);
  fit();window.scrollTo(0,0);
 }
 function route(){var h=location.hash.replace(/^#\/?/,'');h?detail(h):home()}

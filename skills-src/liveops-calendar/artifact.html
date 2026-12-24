@@ -3,14 +3,14 @@
 .ev{background:var(--acc);color:var(--on);border-radius:8px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.ev.x{outline:2px solid var(--bad);outline-offset:1px}
 .cell{border-left:1px solid var(--line);height:100%}.ev{margin-right:2px}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Jan to Feb live-ops plan","start":"2026-01-05","weeks":8,"lanes":["Events","Offers","Content","Marketing"],"items":[
+{"title":"Jan to Feb Live-Ops Plan","start":"2026-01-05","weeks":8,"lanes":["Events","Offers","Content","Marketing"],"items":[
 {"name":"Winter Raid","lane":"Events","start":"2026-01-05","end":"2026-01-18"},
 {"name":"Lunar Festival","lane":"Events","start":"2026-01-26","end":"2026-02-08"},
 {"name":"Starter pack refresh","lane":"Offers","start":"2026-01-05","end":"2026-01-25"},
 {"name":"Raid bundle","lane":"Offers","start":"2026-01-12","end":"2026-01-19"},
 {"name":"Season 4 drop","lane":"Content","start":"2026-02-02","end":"2026-02-02"},
 {"name":"UA push","lane":"Marketing","start":"2026-01-19","end":"2026-02-01"}],
-"notes":["Offers should not overlap in the same lane: players see one deal at a time."]}
+"notes":["Offers should not overlap in the same lane: players see one deal at a time"]}
 </script>{{FOOT}}
 <script>
 var day=864e5,S=new Date(D.start+'T00:00:00Z').getTime(),W=D.weeks,col=function(d){return Math.min(W*7-1,Math.max(0,Math.floor((new Date(d+'T00:00:00Z').getTime()-S)/day)))};
@@ -22,6 +22,6 @@ D.lanes.forEach(function(l){var rows=[],h=1;D.items.filter(function(x){return x.
 var g=head;D.lanes.forEach(function(l,r){g+='<div class="l" style="grid-row:'+(r+2)+'">'+esc(l)+'</div>';for(var c=0;c<N;c+=7)g+='<div class="cell" style="grid-row:'+(r+2)+';grid-column:'+(c+2)+'/span 7"></div>'});
 place.forEach(function(p){var x=p[0],r=D.lanes.indexOf(p[1]);g+='<div class="ev'+(x.x?' x':'')+'" title="'+esc(x.name+': '+fm(x.start)+' to '+fm(x.end))+'" style="grid-row:'+(r+2)+';grid-column:'+(p[2]+2)+'/'+(p[3]+3)+';align-self:start;margin-top:'+(4+p[4]*30)+'px">'+esc(x.name)+'</div>'});
 var quiet=[];for(var w2=0;w2<W;w2++){var s0=new Date(S+w2*7*day).toISOString().slice(0,10),e0=new Date(S+(w2*7+6)*day).toISOString().slice(0,10);if(!D.items.some(function(x){return x.lane===D.lanes[0]&&x.start<=e0&&x.end>=s0}))quiet.push('Wk '+(w2+1))}
-$('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+D.items.length+' items across '+W+' weeks.</p><div class="card"><div class="cal" style="grid-template-columns:'+cols+';grid-template-rows:22px '+hs.join('px ')+'px">'+g+'</div></div>'+
-'<div class="row"><div class="card"><h2>Collisions ('+coll.length+')</h2>'+(coll.length?'<ul class="clean">'+coll.map(function(c){return'<li class="bad">'+esc(c)+'</li>'}).join('')+'</ul>':'<p class="good">None. Every lane is clear.</p>')+'</div><div class="card"><h2>Quiet weeks in '+esc(D.lanes[0])+'</h2>'+(quiet.length?'<p>'+quiet.join(', ')+'</p><p class="mut">No '+esc(D.lanes[0]).toLowerCase()+' running: a gap players can feel.</p>':'<p class="good">Always something running.</p>')+'</div></div>'+(D.notes||[]).map(function(n){return'<p class="mut" style="font-size:.82rem">'+esc(n)+'</p>'}).join('');
+$('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+D.items.length+' items across '+W+' weeks</p><div class="card"><div class="cal" style="grid-template-columns:'+cols+';grid-template-rows:22px '+hs.join('px ')+'px">'+g+'</div></div>'+
+'<div class="row"><div class="card"><h2>Collisions ('+coll.length+')</h2>'+(coll.length?'<ul class="clean">'+coll.map(function(c){return'<li class="bad">'+esc(c)+'</li>'}).join('')+'</ul>':'<p class="good">None. Every lane is clear</p>')+'</div><div class="card"><h2>Quiet weeks in '+esc(D.lanes[0])+'</h2>'+(quiet.length?'<p>'+quiet.join(', ')+'</p><p class="mut">No '+esc(D.lanes[0]).toLowerCase()+' running: a gap players can feel</p>':'<p class="good">Always something running</p>')+'</div></div>'+(D.notes||[]).map(function(n){return'<p class="mut" style="font-size:.82rem">'+esc(n)+'</p>'}).join('');
 </script></body></html>

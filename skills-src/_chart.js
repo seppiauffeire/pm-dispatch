@@ -1,0 +1,7 @@
+function chart(el,series,o){var W=Math.max(280,el.clientWidth),H=o.h||250,L=o.left||46,B=26,T=10,xs=[],ys=[0];series.forEach(function(s){s.pts.forEach(function(p){xs.push(p[0]);ys.push(p[1])})});
+var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs)||1,m=Math.max.apply(null,ys)||1,e=Math.pow(10,Math.floor(Math.log10(m))),st=[.2,.5,1,2,5].map(function(k){return k*e}).filter(function(k){return m/k<=5})[0],y1=o.max||Math.ceil(m/st)*st;
+var X=function(v){return L+(v-x0)/(x1-x0||1)*(W-L-10)},Y=function(v){return H-B-v/y1*(H-B-T)},s='';
+for(var v=0;v<=y1*1.001;v+=o.max?o.max/4:st)s+='<line x1="'+L+'" x2="'+(W-10)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+o.y(v)+'</text>';
+var n=W<520?3:6;for(var i=0;i<=n;i++){var q=Math.round(x0+(x1-x0)*i/n);s+='<text x="'+X(q)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':i===n?'end':'middle')+'">'+o.x(q)+'</text>'}
+s+=series.map(function(r){return'<path d="'+r.pts.map(function(p,i){return(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join('')+'" fill="none" stroke="'+r.color+'" stroke-width="'+(r.w||2.5)+'" stroke-linejoin="round"'+(r.dash?' stroke-dasharray="6 5"':'')+'/>'}).join('');
+el.innerHTML='<svg role="img" aria-label="'+esc(o.label)+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+s+'</svg><div class="key">'+series.map(function(r){return'<span><i style="border-color:'+r.color+(r.dash?';border-top-style:dashed':'')+'"></i>'+esc(r.name)+'</span>'}).join('')+'</div>'}

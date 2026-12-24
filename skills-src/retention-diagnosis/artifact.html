@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retention diagnosis</title><style>{{STYLE}}svg text{fill:var(--mut);font:11px 'Inter Tight',system-ui,sans-serif}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Why D7 fell from 18% to 14%","verdict":"The drop is concentrated in players who joined after the v2.4 tutorial change. Fix onboarding before touching the economy.",
+{"title":"Why D7 Fell from 18% to 14%","verdict":"The drop is concentrated in players who joined after the v2.4 tutorial change. Fix onboarding before touching the economy",
 "benchmark":{"d1":40,"d7":18,"d30":7},
 "cohorts":[{"label":"Before v2.4 (Sep)","d1":41,"d7":18,"d30":7},{"label":"After v2.4 (Oct)","d1":39,"d7":14,"d30":5}],
 "segments":[{"name":"Organic","share":38,"d1":42,"d7":17,"d30":7},{"name":"Paid, new tutorial","share":47,"d1":36,"d7":11,"d30":3},{"name":"Returners","share":15,"d1":55,"d7":30,"d30":16}],
@@ -19,7 +19,7 @@ D.cohorts.map(function(c,i){var last=i===D.cohorts.length-1,col=last?'var(--acc)
 var b=D.benchmark,worst=D.segments.slice().sort(function(a,c){return(a.d7-b.d7)-(c.d7-b.d7)})[0];
 var dl=function(v,r){var d=v-r;return'<span class="'+(d<0?'bad':d>0?'good':'mut')+'">'+(d>0?'+':'')+d+'</span>'};
 $('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+esc(D.verdict)+'</p>'+
-'<div class="card"><h2>Retention curves</h2>'+svg+'<p class="mut" style="font-size:.8rem">Dashed: benchmark. '+D.cohorts.map(function(c){return esc(c.label)}).join(' · ')+' (latest is solid).</p></div>'+
+'<div class="card"><h2>Retention curves</h2>'+svg+'<p class="mut" style="font-size:.8rem">Dashed: benchmark. '+D.cohorts.map(function(c){return esc(c.label)}).join(' · ')+' (latest is solid)</p></div>'+
 '<div class="card"><h2>By segment (vs benchmark)</h2><table><tr><th>Segment</th><th class="num">Share</th><th class="num">D1</th><th class="num">D7</th><th class="num">D30</th></tr>'+D.segments.map(function(s){return'<tr'+(s===worst?' style="font-weight:700"':'')+'><td>'+esc(s.name)+(s===worst?' <span class="pill bad">biggest gap</span>':'')+'</td><td class="num">'+s.share+'%</td>'+K.map(function(k){return'<td class="num">'+s[k]+'% '+dl(s[k],b[k])+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
 '<div class="card"><h2>Hypotheses, strongest first</h2><table><tr><th>Hypothesis</th><th>Evidence</th><th>Confidence</th><th>Next test</th></tr>'+D.hypotheses.map(function(h){return'<tr><td><b>'+esc(h.h)+'</b></td><td>'+esc(h.evidence)+'</td><td><span class="pill '+(h.confidence==='High'?'good':h.confidence==='Medium'?'warn':'')+'">'+esc(h.confidence)+'</span></td><td>'+esc(h.test)+'</td></tr>'}).join('')+'</table></div>';
 </script></body></html>

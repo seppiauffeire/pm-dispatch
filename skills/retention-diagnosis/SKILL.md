@@ -28,6 +28,7 @@ A retention metric moved or underperforms. If the user has no numbers, ask for t
 Build one self-contained HTML file from the template at the bottom of this skill.
 
 - Change only the JSON inside `<script type="application/json" id="data">`. Leave the markup, styles and render script exactly as they are, unless the user asks for a change.
+- Write the title in Title Case ("Q1 Backlog", not "Q1 backlog"). No trailing period on titles, labels or one-line notes.
 - Keep the JSON valid: double quotes, no trailing commas.
 - Show it as an artifact if your tool supports artifacts (Claude artifacts, ChatGPT canvas). Otherwise give it as one code block the user can save as `.html` and open in a browser.
 - Use the real numbers the user gave. If you assumed a number, list it under the artifact. Never present an assumption as data.
@@ -38,9 +39,8 @@ Build one self-contained HTML file from the template at the bottom of this skill
 The example data inside is a placeholder. Replace all of it.
 
 ```html
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retention diagnosis</title><style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#636366;--line:#e5e5ea;--acc:#1d1d1f;--on:#fff;--soft:#f0f0f2;--good:#17803f;--bad:#c9302c;--warn:#a96a00}
-:root[data-t=dark]{--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}
-@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retention diagnosis</title><style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#636366;--line:#e5e5ea;--acc:#1d1d1f;--on:#fff;--soft:#f0f0f2;--good:#17803f;--bad:#c9302c;--warn:#a96a00;--c1:#1d1d1f;--c2:#0a66d6;--c3:#c2570c}
+:root[data-t=dark]{--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--c1:#f5f5f7;--c2:#6db1ff;--c3:#ff9f5a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:15px/1.5 'Inter Tight',Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:clamp(14px,3vw,28px);letter-spacing:-.01em}
 .wrap{max-width:980px;margin:0 auto}
@@ -48,7 +48,7 @@ h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.045em;line-height:1.04;
 h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600;margin-bottom:10px}
 .sub{color:var(--mut);margin:8px 0 20px;max-width:62ch}
 .card{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
-.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.row{display:flex;gap:0 14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
 .kpi b{display:block;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1;font-weight:700}
 .kpi span{color:var(--mut);font-size:.82rem}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -64,9 +64,20 @@ ul.clean{list-style:none}ul.clean li{padding:7px 0;border-bottom:1px solid var(-
 .mut{color:var(--mut)}
 .foot{max-width:980px;margin:22px auto 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:.8rem}
 .foot a{color:var(--ink)}.foot button{margin-left:auto;font:inherit;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-@media print{.foot button{display:none}body{padding:0}}svg text{fill:var(--mut);font:11px 'Inter Tight',system-ui,sans-serif}</style></head><body><div class="wrap" id="app"></div>
+@media print{.foot button{display:none}body{padding:0}}
+::selection{background:var(--acc);color:var(--on)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,input{font:inherit;color:inherit}input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{width:92px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.btn,.seg button{font-weight:600;padding:8px 16px;border-radius:99px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+.btn.on,.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fld{display:block;padding:7px 0;font-size:.88rem}.fld span{display:flex;justify-content:space-between;gap:10px}.fld b{font-variant-numeric:tabular-nums}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-top:8px}.key i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.chart svg{display:block;width:100%}.chart text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:.82rem;margin-top:10px;max-width:75ch}
+.num+td:not(.num),.num+th:not(.num){padding-left:18px}svg text{fill:var(--mut);font:11px 'Inter Tight',system-ui,sans-serif}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Why D7 fell from 18% to 14%","verdict":"The drop is concentrated in players who joined after the v2.4 tutorial change. Fix onboarding before touching the economy.",
+{"title":"Why D7 Fell from 18% to 14%","verdict":"The drop is concentrated in players who joined after the v2.4 tutorial change. Fix onboarding before touching the economy",
 "benchmark":{"d1":40,"d7":18,"d30":7},
 "cohorts":[{"label":"Before v2.4 (Sep)","d1":41,"d7":18,"d30":7},{"label":"After v2.4 (Oct)","d1":39,"d7":14,"d30":5}],
 "segments":[{"name":"Organic","share":38,"d1":42,"d7":17,"d30":7},{"name":"Paid, new tutorial","share":47,"d1":36,"d7":11,"d30":3},{"name":"Returners","share":15,"d1":55,"d7":30,"d30":16}],
@@ -75,9 +86,11 @@ ul.clean{list-style:none}ul.clean li{padding:7px 0;border-bottom:1px solid var(-
 {"h":"Event fatigue","evidence":"No change in event participation","confidence":"Low","test":"None for now"}]}
 </script><footer class="foot"><span>Made with PM Dispatch Skills</span><a href="https://www.pmdispatch.com/skills.html" target="_blank" rel="noopener">pmdispatch.com/skills</a><button type="button" onclick="dl()">Download HTML</button></footer>
 <script>
-(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.t=t;})();
+(function(){var t=new URLSearchParams(location.search).get('theme');document.documentElement.dataset.t=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})();
 function dl(){var h='<!doctype html>\n'+document.documentElement.outerHTML,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=(document.title||'artifact').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();}
 var $=function(s,r){return(r||document).querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},D=JSON.parse(document.getElementById('data').textContent);
+function tc(s){var n=0;return s.replace(/[^\s]+/g,function(w){var first=!n++;if(/[:.?!]$/.test(w))n=0;return!/^["'(]?[a-z]+(['’-][a-z]+)*[^a-z0-9]*$/.test(w)||!first&&/^(a|an|the|and|or|but|of|to|in|on|at|by|for|from|per|vs|with)$/.test(w)?w:w.replace(/[a-z]/,function(c){return c.toUpperCase()})})}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('h1,h2').forEach(function(h){h.textContent=tc(h.textContent)});if(D.title)document.title=tc(D.title)});
 </script>
 <script>
 var X=[1,7,30],K=['d1','d7','d30'],W=560,H=240,P=34,mx=Math.max.apply(null,D.cohorts.map(function(c){return c.d1}).concat([D.benchmark.d1]))*1.1;
@@ -90,7 +103,7 @@ D.cohorts.map(function(c,i){var last=i===D.cohorts.length-1,col=last?'var(--acc)
 var b=D.benchmark,worst=D.segments.slice().sort(function(a,c){return(a.d7-b.d7)-(c.d7-b.d7)})[0];
 var dl=function(v,r){var d=v-r;return'<span class="'+(d<0?'bad':d>0?'good':'mut')+'">'+(d>0?'+':'')+d+'</span>'};
 $('#app').innerHTML='<h1>'+esc(D.title)+'</h1><p class="sub">'+esc(D.verdict)+'</p>'+
-'<div class="card"><h2>Retention curves</h2>'+svg+'<p class="mut" style="font-size:.8rem">Dashed: benchmark. '+D.cohorts.map(function(c){return esc(c.label)}).join(' · ')+' (latest is solid).</p></div>'+
+'<div class="card"><h2>Retention curves</h2>'+svg+'<p class="mut" style="font-size:.8rem">Dashed: benchmark. '+D.cohorts.map(function(c){return esc(c.label)}).join(' · ')+' (latest is solid)</p></div>'+
 '<div class="card"><h2>By segment (vs benchmark)</h2><table><tr><th>Segment</th><th class="num">Share</th><th class="num">D1</th><th class="num">D7</th><th class="num">D30</th></tr>'+D.segments.map(function(s){return'<tr'+(s===worst?' style="font-weight:700"':'')+'><td>'+esc(s.name)+(s===worst?' <span class="pill bad">biggest gap</span>':'')+'</td><td class="num">'+s.share+'%</td>'+K.map(function(k){return'<td class="num">'+s[k]+'% '+dl(s[k],b[k])+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
 '<div class="card"><h2>Hypotheses, strongest first</h2><table><tr><th>Hypothesis</th><th>Evidence</th><th>Confidence</th><th>Next test</th></tr>'+D.hypotheses.map(function(h){return'<tr><td><b>'+esc(h.h)+'</b></td><td>'+esc(h.evidence)+'</td><td><span class="pill '+(h.confidence==='High'?'good':h.confidence==='Medium'?'warn':'')+'">'+esc(h.confidence)+'</span></td><td>'+esc(h.test)+'</td></tr>'}).join('')+'</table></div>';
 </script></body></html>

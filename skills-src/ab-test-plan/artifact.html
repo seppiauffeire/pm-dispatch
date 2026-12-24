@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A/B test plan</title><style>{{STYLE}}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Shorter tutorial: does it lift D1 retention?","hypothesis":"Cutting the tutorial from 9 steps to 5 will raise D1 retention because fewer players quit before the first battle.","metric":"D1 retention","type":"conversion","baseline":0.38,"mde":0.05,"alpha":0.05,"power":0.8,"dailyTraffic":6000,"variants":2,
+{"title":"Shorter Tutorial: Does It Lift D1 Retention?","hypothesis":"Cutting the tutorial from 9 steps to 5 will raise D1 retention because fewer players quit before the first battle","metric":"D1 retention","type":"conversion","baseline":0.38,"mde":0.05,"alpha":0.05,"power":0.8,"dailyTraffic":6000,"variants":2,
 "guardrails":["Tutorial completion rate","D7 retention","Day-1 revenue per install"],
 "decision":{"ship":"D1 lifts by at least 5% relative and no guardrail drops more than 2%","hold":"Result is inside the noise: extend only if the plan allows, else call it a tie","kill":"D1 drops, or any guardrail falls more than 2%"},
 "risks":["Install quality shifts mid-test (a UA campaign starts)","Peeking before the planned end date"]}

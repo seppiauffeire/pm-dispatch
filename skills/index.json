@@ -1,5 +1,65 @@
 [
  {
+  "slug": "feature-prototype",
+  "title": "Feature Prototype",
+  "tagline": "Turn a game mode or feature idea into something you can play, with tuning sliders and a playtest plan",
+  "audience": [
+   "PM",
+   "Designers",
+   "Live Ops"
+  ],
+  "tags": [
+   "prototype",
+   "game mode",
+   "playtest",
+   "game design"
+  ],
+  "useWhen": "you have a game mode or feature idea and want to feel it, tune it and test it before asking for a sprint",
+  "intake": "Use the feature-prototype skill. Here is my idea:\n\nThe idea in one line:\nThe game it belongs to, and who plays it:\nWhat the player does second to second:\nHow a round is won and lost:\nHow long a round should last:\nThe question this prototype must answer:",
+  "words": 1216,
+  "look": "glass"
+ },
+ {
+  "slug": "economy-review",
+  "title": "Economy Review",
+  "tagline": "Answer a few questions and get a health check, a 12-week forecast, fixes to try and a verdict on adding or removing a currency",
+  "audience": [
+   "Monetization",
+   "Live Ops",
+   "PM"
+  ],
+  "tags": [
+   "economy",
+   "currency",
+   "inflation",
+   "forecast"
+  ],
+  "useWhen": "players hoard or run out of a currency, you are about to change rewards or prices, or you want to add or remove a currency",
+  "intake": "Use the economy-review skill. Here is what I know, skip what is blank:\n\nGame and stage:\nWhat worries me:\nCurrencies (name, earned or paid, what it is for):\n\nFor each currency\n- Median balance, and top 10% balance:\n- Where it comes from (amount per active player per day):\n- Where it goes (amount per active player per day, % of players who use it):\n- How much of it is bought with real money:\n\nChanges or events coming in the next 12 weeks:\nCurrency I am thinking of adding or removing, and why:",
+  "words": 1849,
+  "look": "clean"
+ },
+ {
+  "slug": "gacha-audit",
+  "title": "Gacha and Drop-Rate Audit",
+  "tagline": "What a banner really costs lucky, typical and unlucky players, with pity settings you can tune live",
+  "audience": [
+   "Monetization",
+   "Live Ops",
+   "PM"
+  ],
+  "tags": [
+   "gacha",
+   "drop rates",
+   "pity",
+   "loot boxes"
+  ],
+  "useWhen": "you are setting drop rates or pity, comparing banner designs, or checking what the unluckiest players will pay",
+  "intake": "Use the gacha-audit skill. Here is my banner:\n\nWhat players are chasing:\nBase drop rate:\nPity (when rates start to rise, by how much, guaranteed at which pull):\nChance that a top-rarity pull is the featured one, and is the next one guaranteed after a miss:\nPrice of one pull in real money:\nFree pulls a non-paying player earns per month:\nOther designs I want to compare:\nWhere we show the odds today:",
+  "words": 1159,
+  "look": "glass"
+ },
+ {
   "slug": "rice-prioritization",
   "title": "RICE Prioritization",
   "tagline": "Score a backlog and get a ranked board with do-now, next and later tiers",
@@ -13,24 +73,28 @@
    "planning"
   ],
   "useWhen": "you have a list of ideas, features or tickets and need to decide what to build first",
-  "words": 649
+  "words": 704,
+  "look": "clean"
  },
  {
-  "slug": "ab-test-plan",
-  "title": "A/B Test Plan",
-  "tagline": "Sample size, run time, guardrails and a decision rule written before you launch",
+  "slug": "pricing-ladder",
+  "title": "Offer and Pricing Ladder",
+  "tagline": "Check every pack for value per dollar, broken steps and missing price points, then test a smoother ladder",
   "audience": [
+   "Monetization",
    "PM",
-   "Live Ops",
-   "Monetization"
+   "Live Ops"
   ],
   "tags": [
-   "experiments",
-   "statistics",
-   "sample size"
+   "pricing",
+   "bundles",
+   "iap",
+   "offers"
   ],
-  "useWhen": "you are about to run an experiment and want a plan you can defend before any data comes in",
-  "words": 736
+  "useWhen": "you are setting currency pack prices, adding a bundle, or wondering why nobody buys the middle tiers",
+  "intake": "Use the pricing-ladder skill. Here is my store:\n\nPacks (name, price, amount of currency, extras):\nShare of purchases each pack gets, if known:\nWhat a player usually wants to buy, and its price in currency:\nOffers or bundles already running:\nGoal (more first purchases, bigger baskets, simpler store):",
+  "words": 1002,
+  "look": "glass"
  },
  {
   "slug": "liveops-calendar",
@@ -47,24 +111,26 @@
    "offers"
   ],
   "useWhen": "you are planning the next weeks or months of events, offers, content drops and marketing",
-  "words": 647
+  "words": 702,
+  "look": "clean"
  },
  {
-  "slug": "economy-review",
-  "title": "Economy Review",
-  "tagline": "Sources versus sinks for a soft currency, with a verdict and levers to rebalance",
+  "slug": "ab-test-plan",
+  "title": "A/B Test Plan",
+  "tagline": "Sample size, run time, guardrails and a decision rule written before you launch",
   "audience": [
-   "Monetization",
+   "PM",
    "Live Ops",
-   "PM"
+   "Monetization"
   ],
   "tags": [
-   "economy",
-   "currency",
-   "inflation"
+   "experiments",
+   "statistics",
+   "sample size"
   ],
-  "useWhen": "players hoard or run out of a currency, or you are about to change rewards or prices",
-  "words": 639
+  "useWhen": "you are about to run an experiment and want a plan you can defend before any data comes in",
+  "words": 791,
+  "look": "glass"
  },
  {
   "slug": "retention-diagnosis",
@@ -81,7 +147,8 @@
    "diagnosis"
   ],
   "useWhen": "a retention number moved and you need to find out why before acting",
-  "words": 718
+  "words": 773,
+  "look": "clean"
  },
  {
   "slug": "design-brief",
@@ -97,6 +164,7 @@
    "alignment"
   ],
   "useWhen": "you are kicking off a design or product piece of work and the team needs one shared page",
-  "words": 753
+  "words": 808,
+  "look": "glass"
  }
 ]

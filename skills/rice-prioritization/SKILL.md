@@ -29,6 +29,7 @@ If the user cannot answer, make clearly labelled assumptions and continue.
 Build one self-contained HTML file from the template at the bottom of this skill.
 
 - Change only the JSON inside `<script type="application/json" id="data">`. Leave the markup, styles and render script exactly as they are, unless the user asks for a change.
+- Write the title in Title Case ("Q1 Backlog", not "Q1 backlog"). No trailing period on titles, labels or one-line notes.
 - Keep the JSON valid: double quotes, no trailing commas.
 - Show it as an artifact if your tool supports artifacts (Claude artifacts, ChatGPT canvas). Otherwise give it as one code block the user can save as `.html` and open in a browser.
 - Use the real numbers the user gave. If you assumed a number, list it under the artifact. Never present an assumption as data.
@@ -39,9 +40,8 @@ Build one self-contained HTML file from the template at the bottom of this skill
 The example data inside is a placeholder. Replace all of it.
 
 ```html
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RICE prioritization</title><style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#636366;--line:#e5e5ea;--acc:#1d1d1f;--on:#fff;--soft:#f0f0f2;--good:#17803f;--bad:#c9302c;--warn:#a96a00}
-:root[data-t=dark]{--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}
-@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RICE prioritization</title><style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#636366;--line:#e5e5ea;--acc:#1d1d1f;--on:#fff;--soft:#f0f0f2;--good:#17803f;--bad:#c9302c;--warn:#a96a00;--c1:#1d1d1f;--c2:#0a66d6;--c3:#c2570c}
+:root[data-t=dark]{--bg:#000;--card:#101011;--ink:#f5f5f7;--mut:#98989d;--line:#2a2a2d;--acc:#f5f5f7;--on:#1d1d1f;--soft:#1a1a1c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--c1:#f5f5f7;--c2:#6db1ff;--c3:#ff9f5a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:15px/1.5 'Inter Tight',Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:clamp(14px,3vw,28px);letter-spacing:-.01em}
 .wrap{max-width:980px;margin:0 auto}
@@ -49,7 +49,7 @@ h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.045em;line-height:1.04;
 h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600;margin-bottom:10px}
 .sub{color:var(--mut);margin:8px 0 20px;max-width:62ch}
 .card{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
-.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.row{display:flex;gap:0 14px;flex-wrap:wrap}.row>*{flex:1 1 200px}
 .kpi b{display:block;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1;font-weight:700}
 .kpi span{color:var(--mut);font-size:.82rem}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -65,20 +65,33 @@ ul.clean{list-style:none}ul.clean li{padding:7px 0;border-bottom:1px solid var(-
 .mut{color:var(--mut)}
 .foot{max-width:980px;margin:22px auto 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:.8rem}
 .foot a{color:var(--ink)}.foot button{margin-left:auto;font:inherit;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-@media print{.foot button{display:none}body{padding:0}}</style></head><body><div class="wrap" id="app"></div>
+@media print{.foot button{display:none}body{padding:0}}
+::selection{background:var(--acc);color:var(--on)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,input{font:inherit;color:inherit}input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{width:92px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.btn,.seg button{font-weight:600;padding:8px 16px;border-radius:99px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+.btn.on,.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fld{display:block;padding:7px 0;font-size:.88rem}.fld span{display:flex;justify-content:space-between;gap:10px}.fld b{font-variant-numeric:tabular-nums}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-top:8px}.key i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.chart svg{display:block;width:100%}.chart text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:.82rem;margin-top:10px;max-width:75ch}
+.num+td:not(.num),.num+th:not(.num){padding-left:18px}</style></head><body><div class="wrap" id="app"></div>
 <script type="application/json" id="data">
-{"title":"Q1 backlog: what to build first","context":"Mid-core RPG, 220k DAU. Goal this quarter: lift D7 retention.","items":[
+{"title":"Q1 Backlog: What to Build First","context":"Mid-core RPG, 220k DAU. Goal this quarter: lift D7 retention","items":[
 {"name":"Guild chat rework","reach":60000,"impact":2,"confidence":70,"effort":4,"note":"Guild members retain 2x; chat is the top complaint"},
 {"name":"New-player day-3 reward","reach":90000,"impact":1,"confidence":80,"effort":1,"note":"Cheap; targets the D3 drop"},
 {"name":"Battle pass v2","reach":150000,"impact":1,"confidence":50,"effort":6,"note":"Revenue play, retention effect unproven"},
 {"name":"Tutorial skip for returners","reach":25000,"impact":0.5,"confidence":90,"effort":0.5,"note":"Small but nearly free"},
 {"name":"PvP ranked season","reach":40000,"impact":3,"confidence":40,"effort":8,"note":"Big bet, thin evidence"}],
-"notes":["Reach = players per quarter. Impact: 0.25 minimal, 0.5 low, 1 medium, 2 high, 3 massive. Effort in person-months."]}
+"notes":["Reach = players per quarter. Impact: 0.25 minimal, 0.5 low, 1 medium, 2 high, 3 massive. Effort in person-months"]}
 </script><footer class="foot"><span>Made with PM Dispatch Skills</span><a href="https://www.pmdispatch.com/skills.html" target="_blank" rel="noopener">pmdispatch.com/skills</a><button type="button" onclick="dl()">Download HTML</button></footer>
 <script>
-(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.t=t;})();
+(function(){var t=new URLSearchParams(location.search).get('theme');document.documentElement.dataset.t=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');})();
 function dl(){var h='<!doctype html>\n'+document.documentElement.outerHTML,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=(document.title||'artifact').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();}
 var $=function(s,r){return(r||document).querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},D=JSON.parse(document.getElementById('data').textContent);
+function tc(s){var n=0;return s.replace(/[^\s]+/g,function(w){var first=!n++;if(/[:.?!]$/.test(w))n=0;return!/^["'(]?[a-z]+(['’-][a-z]+)*[^a-z0-9]*$/.test(w)||!first&&/^(a|an|the|and|or|but|of|to|in|on|at|by|for|from|per|vs|with)$/.test(w)?w:w.replace(/[a-z]/,function(c){return c.toUpperCase()})})}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('h1,h2').forEach(function(h){h.textContent=tc(h.textContent)});if(D.title)document.title=tc(D.title)});
 </script>
 <script>
 var it=D.items.map(function(x){x.score=x.reach*x.impact*(x.confidence/100)/x.effort;return x}).sort(function(a,b){return b.score-a.score}),mx=it[0].score;
