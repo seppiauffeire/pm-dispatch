@@ -752,6 +752,7 @@ body.light #page-home::before{background:
 .lt-app{width:calc(var(--u)*76);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*3) 0;color:#fff;font:inherit;font-size:.84em;line-height:1.15;text-align:center;text-decoration:none;text-shadow:1px 1px 1px #000,0 0 3px rgba(0,0,0,.65);background:none;border:1px solid transparent;border-radius:2px;cursor:pointer}
 .lt-app:hover,.lt-app:focus-visible{background:rgba(49,106,197,.5);border-color:rgba(255,255,255,.4);outline:0}
 .lt-icon{width:calc(var(--u)*38);height:calc(var(--u)*38);display:block;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.55))}
+.lt-app.koro{display:none}
 .lt-app.ship{font-weight:700}
 .lt-app.ship .lt-icon{width:calc(var(--u)*44);height:calc(var(--u)*44);margin-bottom:calc(var(--u)*-3)}
 .lt-win{--k:0;position:absolute;left:calc(var(--u)*(176 + var(--k)*26));top:calc(var(--u)*(20 + var(--k)*22));width:calc(var(--u)*530);height:calc(var(--u)*356);min-width:calc(var(--u)*240);min-height:calc(var(--u)*160);display:flex;flex-direction:column;overflow:hidden;background:#ece9d8;border:2px solid #0a3fc4;border-top:0;border-radius:8px 8px 2px 2px;box-shadow:3px 4px 12px rgba(0,0,0,.45);z-index:10;color:#1d1d1f}
@@ -815,70 +816,131 @@ body.light #page-home::before{background:
 .lt-tray{flex:none;display:flex;align-items:center;gap:calc(var(--u)*10);padding:0 calc(var(--u)*12);white-space:nowrap;background:linear-gradient(#18a0f0,#0f8be0 50%,#0a7ad0);border-left:1px solid #0b3fb0;box-shadow:inset 1px 0 0 rgba(255,255,255,.25)}
 .lt-exit{display:none;padding:calc(var(--u)*2) calc(var(--u)*8);border:1px solid #fff;border-radius:3px;background:linear-gradient(#f09a7e,#d9502b);color:#fff;font:700 max(calc(var(--fm)*.9),calc(var(--u)*10))/1.2 Tahoma,Verdana,sans-serif;cursor:pointer}
 @keyframes ltFade{from{opacity:0}to{opacity:1}}
-/* Investigate landing: a fake messenger */
+/* Koroudo: the case plays out as a chat with an overconfident assistant */
 .lt-win #desk{padding:0}
 .lt-win .desk{align-items:stretch;height:100%;min-height:0}
 .lt-win .lt-idle{min-height:0;max-width:none;width:100%;align-items:stretch;gap:0;text-align:left}
-.sl{--f:max(var(--fm),calc(var(--u)*11.5));--t1:#1d1c1d;--t2:#616061;--t3:#868686;--bg:#fff;--bg2:#f8f8f8;--bg3:#f0f0f0;--border:#e8e8e8;--border2:#ddd;--accent:#1d1c1d;--on-accent:#fff;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;font:400 var(--f)/1.35 -apple-system,'Segoe UI',Inter,sans-serif;color:#1d1c1d;letter-spacing:0}
-.sl-head{flex:none;display:flex;align-items:center;gap:.8em;padding:.6em 1em;border-bottom:1px solid #e8e8e8}
-.sl-head b{font-weight:800;font-size:1.05em}
-.sl-head span{flex:1;color:#616061;font-size:.82em}
-.sl-x{padding:.25em .7em;border:1px solid #ddd;border-radius:.4em;background:#fff;color:#1d1c1d;font:inherit;font-size:.8em;cursor:pointer}
-.sl-x:hover{background:#f8f8f8}
-.sl-x[hidden],.sl-stats[hidden],.sl-thread[hidden]{display:none}
-.sl-stats{flex:none;display:flex;gap:1em;padding:.5em 1em;background:#f8f8f8;border-bottom:1px solid #e8e8e8}
-.st{flex:1;display:grid;grid-template-columns:1fr auto auto;align-items:baseline;column-gap:.35em;font-size:.82em}
-.st em{font-style:normal;font-weight:600;color:#616061}
-.st b{font-weight:800}
-.st s{text-decoration:none;color:#868686}
-.st u{grid-column:1/-1;height:.32em;margin-top:.25em;border-radius:1em;background:#e6e6e6;overflow:hidden}
-.st u i{display:block;height:100%;transition:width .5s}
-.st.met b{color:#1a8a3a}
-.st.over b{color:#d33}
-.sl-body{flex:1;min-height:0;display:flex;position:relative}
-.sl-feed{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;gap:.9em;padding:1em 0 1.2em}
-.sl-m{display:flex;gap:.7em;padding:0 1em;animation:slIn .4s both}
-.sl-av{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:.4em;background:linear-gradient(#ffbe5c,#d9620b);color:#fff;font-style:normal;font-weight:700}
-.sl-m.y .sl-av{background:linear-gradient(#7ab8ff,#1d5fd0)}
-.sl-c{flex:1;min-width:0}
-.sl-n{display:flex;align-items:baseline;gap:.5em}
-.sl-n b{font-weight:800}
-.sl-n time{font-size:.75em;color:#868686}
-.sl-q small{display:block;font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#616061}
-.sl-q b{display:block;font-size:1.1em}
-.sl-opts{display:flex;flex-direction:column;gap:.45em;margin-top:.5em;max-width:36em}
-.sl-opt{display:flex;flex-direction:column;gap:.15em;width:100%;padding:.55em .8em;border:1px solid #ddd;border-radius:.5em;background:#fff;color:#1d1c1d;font:inherit;text-align:left;cursor:pointer}
-.sl-opt:hover:not(:disabled),.sl-opt:focus-visible{border-color:#1264a3;background:#f5fafd;outline:0}
-.sl-opt.on{border-color:#1264a3;background:#e8f5fa}
-.sl-opt.off{opacity:.45}
-.sl-opt:disabled{cursor:default}
-.sl-on{font-weight:700}
-.sl-on em{margin-left:.5em;padding:.05em .55em;border-radius:1em;background:#eee;color:#616061;font-size:.75em;font-style:normal;font-weight:600}
-.sl-od{color:#616061;font-size:.9em}
-.sl-fx{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.25em}
-.sl .fx{padding:.05em .55em;border-radius:1em;background:#eee;font-size:.78em;font-weight:700}
-.sl .fx.up{background:#e3f5e8;color:#16803a}
-.sl .fx.dn{background:#fde8e8;color:#c0392b}
-.sl .fx.cost{background:#f0eefc;color:#5a4bc0}
-.sl .fx.link{background:#fff4d6;color:#9a6700}
-.sl-th{display:block;margin-top:.3em;padding:.2em 0;border:0;background:none;color:#1264a3;font:inherit;font-size:.85em;font-weight:600;cursor:pointer}
-.sl-th:hover{text-decoration:underline}
-.sl-note{margin-top:.4em;padding-left:.7em;border-left:3px solid #ccc;font-size:.9em}
-.sl-note.good{border-color:#2eb67d}
-.sl-note.bad{border-color:#e01e5a}
-.sl-thread{position:absolute;top:0;right:0;bottom:0;z-index:3;width:min(56%,46em);display:flex;flex-direction:column;background:#fff;border-left:1px solid #ddd;box-shadow:-6px 0 16px rgba(0,0,0,.12)}
-.sl-th-h{flex:none;display:flex;justify-content:space-between;align-items:center;padding:.6em 1em;border-bottom:1px solid #e8e8e8}
-.sl-th-h button{border:0;background:none;font-size:1.1em;cursor:pointer;color:#616061}
-.sl-th-b{flex:1;min-height:0;overflow:auto;padding:1em}
-.sl .gend-save{margin-top:.5em}
-.sl .gend-actions{margin-top:.6em}
-.sl .gend{max-width:none;margin:0;animation:none}
-.sl .gend-head{gap:.8em;margin-bottom:.6em}
-.sl .gend-grade{width:2.8em;height:2.8em;border-radius:.6em;font-size:1.8em;box-shadow:none}
-.sl .gend-kpis{grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr))}
-.sl .gend-actions .btn,.sl .gend-save{font-size:.8em}
-@keyframes slIn{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.sl-m{animation:none}}
+.ko{--f:max(var(--fm),calc(var(--u)*11.5));--ink:#1b1a22;--mut:#66646f;--line:#e3e2e8;--soft:#f4f4f7;--red:#c93a17;--t1:#1b1a22;--t2:#66646f;--t3:#767480;--bg:#fff;--bg2:#f4f4f7;--bg3:#ececf1;--border:#e3e2e8;--border2:#d3d2da;--accent:#1b1a22;--on-accent:#fff;container-type:inline-size;flex:1;min-width:0;min-height:0;display:flex;position:relative;background:#fff;color:var(--ink);font:400 var(--f)/1.45 'Segoe UI',-apple-system,Inter,sans-serif;letter-spacing:0}
+.ko button{font:inherit;color:inherit;cursor:pointer}
+.ko p{margin:0;font-size:1em;line-height:1.45;color:inherit}
+.ko :focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.ko-mk{flex:none;width:1.7em;height:1.7em;overflow:visible}
+.ko-mk .ry{stroke:#e5532d;stroke-width:5.4;stroke-linecap:round}
+.ko-mk .ey{fill:#fff;transform-origin:20px 19px;animation:koBlink 5s infinite}
+@keyframes koBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes koSpin{to{transform:rotate(360deg)}}
+@keyframes koIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@keyframes koW{from{opacity:0}to{opacity:1}}
+.ko-side{flex:none;width:12.5em;display:flex;flex-direction:column;gap:.15em;padding:.8em .6em;background:var(--soft);border-right:1px solid var(--line);min-height:0;overflow:auto}
+.ko-br{display:flex;align-items:center;gap:.4em;padding:0 .3em .6em;font:600 1.25em/1 Georgia,'Times New Roman',serif}
+.ko-br .ko-mk{width:1.25em;height:1.25em}
+.ko small{text-transform:none;letter-spacing:0;font-weight:400}
+.ko-side small{padding:1em .5em .25em;font-size:.78em;color:var(--mut)}
+.ko-side button{padding:.4em .5em;border:0;border-radius:.45em;background:none;text-align:left;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-side button:hover{background:#e6e5ec}
+.ko-side .ko-new{color:var(--red);font-weight:600}
+.ko-me{margin-top:auto;padding:.8em .5em 0;font-size:.82em;color:var(--mut)}
+.ko-me b{display:block;color:var(--ink)}
+.ko-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.ko-st{flex:none;display:flex;gap:1.1em;padding:.55em 1.2em;border-bottom:1px solid var(--line)}
+.ko-st[hidden],.ko-pan[hidden],.ko-top button[hidden]{display:none}
+.ko-st .st{flex:1;display:grid;grid-template-columns:1fr auto auto;align-items:baseline;column-gap:.2em;font-size:.82em}
+.ko-st em{font-style:normal;color:var(--mut)}
+.ko-st b{font-weight:700;font-variant-numeric:tabular-nums}
+.ko-st s{text-decoration:none;color:var(--mut)}
+.ko-st u{grid-column:1/-1;height:.3em;margin-top:.25em;border-radius:1em;background:#e6e5ec;overflow:hidden;text-decoration:none}
+.ko-st u i{display:block;height:100%;transition:width .5s}
+.ko-st .met b{color:#17783a}
+.ko-st .over b{color:var(--red)}
+.ko-top{display:none;flex:none;align-items:center;justify-content:space-between;padding:.4em 1em;border-bottom:1px solid var(--line)}
+.ko-top .ko-br{padding:0}
+.ko-top button{padding:.5em .7em;border:0;background:none;color:var(--red);font-weight:600}
+.ko-feed{flex:1;min-height:0;overflow:auto;padding:1.2em 1.2em .6em;position:relative}
+.ko-m{max-width:42em;margin:0 auto 1em;animation:koIn .35s both}
+.ko-m.y{display:flex;justify-content:flex-end}
+.ko-m.y>p{max-width:80%;padding:.5em .85em;border-radius:1em 1em .25em 1em;background:var(--bg3);overflow-wrap:anywhere}
+.ko-m.k{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .7em;align-items:start}
+.ko-c>*+*{margin-top:.55em!important}
+.ko-w{animation:koW .25s both}
+.ko-think{padding-top:.1em;color:var(--mut)}
+.ko-m.busy .ry-g{transform-origin:20px 20px;animation:koSpin 2.4s linear infinite}
+.ko-c details{color:var(--mut);font-size:.88em}
+.ko-c summary{cursor:pointer;width:max-content;max-width:100%}
+.ko-c summary:hover{color:var(--ink)}
+.ko-c details p{margin-top:.35em;font-style:italic}
+.ko-tools{display:grid;gap:.25em;padding:.55em .8em;border:1px solid var(--line);border-radius:.6em;font-size:.88em}
+.ko-tools span{display:flex;justify-content:space-between;gap:1em}
+.ko-tools i{font-style:normal;color:var(--mut);text-align:right}
+.ko-q{font:600 1.2em/1.25 Georgia,'Times New Roman',serif!important}
+.ko-step{color:var(--mut);font-size:.82em!important}
+.ko-opts{border:1px solid var(--border2);border-radius:.8em;overflow:hidden}
+.ko-opt{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:0 .7em;width:100%;padding:.6em .8em;border:0;background:#fff;text-align:left}
+.ko-opt+.ko-opt{border-top:1px solid var(--line)}
+.ko-opt>i{grid-row:span 3;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:.4em;background:var(--soft);font-style:normal;font-size:.9em;color:var(--mut)}
+.ko-opt:hover:not(:disabled){background:var(--soft)}
+.ko-opt:hover:not(:disabled)>i,.ko-opt.on>i{background:#c93a17;color:#fff}
+.ko-opt:focus-visible{outline-offset:-2px}
+.ko-opt b{font-weight:600}
+.ko-opt span{color:var(--mut);font-size:.9em}
+.ko-opt.off{display:none}
+.ko-opt:disabled{cursor:default}
+.ko .fxs{display:flex;flex-wrap:wrap;gap:.1em .8em;font-size:.85em;font-variant-numeric:tabular-nums}
+.ko .fx{padding:0;border:0;background:none;font-size:1em;color:var(--mut);font-weight:600}
+.ko .fx.up{color:#17783a;background:none}.ko .fx.dn{color:var(--red);background:none}
+.ko .fx.link{color:#7a5200}
+.ko-note{padding:.45em .75em;border-radius:.5em;background:#edf6f0;font-size:.9em}
+.ko-note.bad{background:#fceeea}
+.ko-note b{display:block;font-weight:600}
+.ko-in{flex:none;display:flex;align-items:center;gap:.6em;width:calc(100% - 2.4em);max-width:42em;margin:0 auto;padding:.45em .45em .45em .95em;border:1px solid var(--border2);border-radius:1em;background:#fff;box-shadow:0 .15em .7em rgba(27,26,34,.07)}
+.ko-in:focus-within{border-color:#8d8b98}
+.ko-in input{flex:1;min-width:0;padding:.3em 0;border:0;background:none;color:var(--ink);font:inherit;outline:0!important}
+.ko-in input::placeholder{color:#6f6d79;opacity:1}
+.ko-in span{color:var(--mut);font-size:.85em;white-space:nowrap}
+.ko-in button{flex:none;display:grid;place-items:center;width:2em;height:2em;padding:0;border:0;border-radius:.65em;background:#c93a17;color:#fff}
+.ko-in button:hover{background:#a92e10}
+.ko-in svg{width:1em;height:1em}
+.ko-foot{flex:none;padding:.5em 1em .6em;text-align:center;font-size:.76em!important;color:var(--mut)!important}
+.ko-sug{flex:none;width:calc(100% - 2.4em);max-width:42em;margin:.8em auto 0}
+.ko-sug:empty{display:none}
+.ko-sug .ko-more{margin:.5em 0 0;padding:.25em 0;border:0;background:none;color:var(--mut);font-size:.88em;text-decoration:underline;text-underline-offset:.2em}
+.ko-more:hover{color:var(--ink)!important}
+.ko.home .ko-main{overflow:auto}
+.ko.home .ko-feed{flex:none;overflow:visible;margin-top:auto;padding:1em 1.2em .9em}
+.ko.home .ko-foot{margin-bottom:auto}
+.ko-hi{max-width:42em;margin:0 auto;text-align:center;animation:koIn .5s both}
+.ko-hi h2{display:flex;align-items:center;justify-content:center;gap:.4em;margin:0;font:500 2.1em/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:var(--ink)}
+.ko-hi h2 .ko-mk{width:1.25em;height:1.25em}
+.ko-hi p{margin:.6em auto 0;max-width:33em;color:var(--mut)}
+.ko-art{display:flex;align-items:center;gap:.8em;width:100%;padding:.7em .8em;border:1px solid var(--border2);border-radius:.8em;background:#fff;text-align:left}
+.ko-art:hover{background:var(--soft)}
+.ko-art svg{flex:none;width:2em;height:2em;color:var(--red)}
+.ko-art b,.ko-art small{display:block}
+.ko-art small{color:var(--mut);font-size:.85em}
+.ko-pan{position:absolute;z-index:3;inset:0 0 0 auto;width:min(60%,46em);display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--border2);box-shadow:-.6em 0 1.6em rgba(27,26,34,.12);animation:koIn .25s both}
+.ko-pan>div:first-child{flex:none;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.5em .6em .5em 1em;border-bottom:1px solid var(--line)}
+.ko-pan>div:first-child button{width:2em;height:2em;border:0;border-radius:.4em;background:none;color:var(--mut)}
+.ko-pan>div:first-child button:hover{background:var(--soft)}
+#ko-pb{flex:1;min-height:0;overflow:auto;padding:1em}
+.ko .gend-save{margin-top:0}
+.ko .gend{max-width:none;margin:0;animation:none}
+.ko .gend-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1em;align-items:center;margin-bottom:0;text-align:left}
+.ko .gend-arch{font:600 1.45em/1.2 Georgia,'Times New Roman',serif;letter-spacing:0}
+.ko .gend-sub{font-size:.9em;margin:.15em 0}
+.ko .gend-score{font-size:.95em;font-weight:600;margin:0}
+.ko .gk{padding:.6em .7em;border:0;border-radius:.6em;background:var(--soft)}
+.ko .gk-l{font-size:.82em;font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}
+.ko .gk-v{font-size:1.4em}
+.ko .gk-d{font-size:.78em}
+.ko .gend-chart{border:0;background:none;padding:0;margin:1em 0}
+.ko .g-best{margin-top:.6em;font-size:.82em;text-align:left;color:var(--mut)}
+.ko .gend-grade{width:2.4em;height:2.4em;border-radius:.6em;font:600 1.9em/1 Georgia,serif;display:grid;place-items:center;box-shadow:none;background:#c93a17;color:#fff}
+.ko .gend-kpis{grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr))}
+.ko .gend-actions .btn,.ko .gend-save{font-size:.85em}
+.ko .gend-save .btn,.ko .gend-actions .btn-primary{color:var(--on-accent)}
+.ko .gend-save .btn-ghost{color:var(--ink)}
+@container (max-width:40em){.ko-side{display:none}.ko-top{display:flex}.ko-pan{width:100%}.ko-in span{display:none}.ko-st{gap:.8em;padding:.5em 1em}.ko-st .st{grid-template-columns:auto 1fr}.ko-st em{grid-column:1/-1}.ko-in button{align-self:center;width:44px;height:44px;min-height:0}.ko-in input{font-size:16px}}
+.ko .gk-d.up,.ko .gend-sub .ok{color:#17783a}.ko .gk-d.dn,.ko .gend-sub .no{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.ko *{animation:none!important}}
 /* inside the computer: the screen takes over the viewport */
 body.lt-in{overflow:hidden}
 .lt-in .lt-wall{display:block;animation:ltFade .45s}
@@ -893,7 +955,7 @@ body.lt-in{overflow:hidden}
 .laptop{width:calc(100% - 28px);margin:0 14px;aspect-ratio:auto}
 .lt-screen{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:420px;display:flex;flex-direction:column;border-radius:10px}
 .lt-icons{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));grid-template-rows:none;grid-auto-flow:row;padding:10px 6px 4px;flex:1}
-.lt-app{width:auto}
+.lt-app{width:auto}.lt-app.koro{display:flex}
 .lt-task{position:relative;height:34px}
 .lt-foot{margin-top:1.4rem}
 .lt-in .lt-screen{--u:1px;left:0;top:0;width:100vw;height:100vh;display:block;border-radius:0}
@@ -1601,7 +1663,7 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
     </button>
   </div>
 </nav>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gi-inv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e07b00"/></linearGradient><symbol id="ico-inv" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="url(#gi-inv)" stroke="#e07b00"/><path d="M4 14C4 8 8 4 14 4h12c6 0 10 4 10 10v2C28 22 12 22 4 16z" fill="#fff" opacity=".38"/><g transform="translate(8 8)"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gi-inv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e07b00"/></linearGradient><symbol id="ico-inv" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff" stroke="#c9c8d2"/><g stroke="#e5532d" stroke-width="4" stroke-linecap="round"><path d="M20 20V8" transform="rotate(0 20 20)"/><path d="M20 20V9.5" transform="rotate(47 20 20)"/><path d="M20 20V7.5" transform="rotate(88 20 20)"/><path d="M20 20V10" transform="rotate(134 20 20)"/><path d="M20 20V8.5" transform="rotate(181 20 20)"/><path d="M20 20V9.5" transform="rotate(226 20 20)"/><path d="M20 20V7.5" transform="rotate(272 20 20)"/><path d="M20 20V9" transform="rotate(317 20 20)"/></g><circle cx="20" cy="20" r="7.5" fill="#e5532d"/><ellipse cx="17.4" cy="19.3" rx="1.3" ry="2.1" fill="#fff"/><ellipse cx="22.6" cy="19.3" rx="1.3" ry="2.1" fill="#fff"/></symbol></defs></svg>
 <div class="page active" id="page-home" role="main">
   <div class="home-hero lt-hero" id="lt-hero">
     <div class="lt-scene" id="lt-scene">
@@ -1610,8 +1672,8 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
         <img class="lt-photo" src="assets/laptop-cut.png" width="1002" height="734" alt="">
         <div class="lt-screen" id="lt-screen">
           <nav class="lt-icons" id="lt-icons" aria-label="Games, tools and guides"></nav>
-          <div class="lt-win" id="lt-win" role="group" aria-label="MSG">
-            <div class="lt-wt"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg><b>MSG</b><div class="lt-wb"><button type="button" class="n" aria-label="Minimize" data-w="min">&#8211;</button><button type="button" class="m" aria-label="Maximize" data-w="max">&#9633;</button><button type="button" class="x" aria-label="Close" data-w="close">&#10005;</button></div></div>
+          <div class="lt-win" id="lt-win" role="group" aria-label="Koroudo">
+            <div class="lt-wt"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg><b>Koroudo</b><div class="lt-wb"><button type="button" class="n" aria-label="Minimize" data-w="min">&#8211;</button><button type="button" class="m" aria-label="Maximize" data-w="max">&#9633;</button><button type="button" class="x" aria-label="Close" data-w="close">&#10005;</button></div></div>
             <div id="desk">
               <div class="desk">
                 <div class="g-panel lt-idle" id="g-idle"></div>
@@ -1623,7 +1685,7 @@ body.deck:not(.light) .ab-img img{filter:drop-shadow(0 0 60px rgba(255,255,255,.
           <div class="lt-task">
             <button class="lt-start" type="button" id="lt-start" aria-haspopup="true" aria-expanded="false">Work</button>
             <div class="lt-sm" id="lt-sm" hidden></div>
-            <div class="lt-tbs" id="lt-tbs"><button class="lt-tb on" type="button" id="lt-tb" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>MSG</button></div>
+            <div class="lt-tbs" id="lt-tbs"><button class="lt-tb on" type="button" id="lt-tb" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>Koroudo</button></div>
             <div class="lt-tray"><button class="lt-exit" type="button" id="lt-exit" title="Back to the site (Esc)">Exit</button><span id="lt-clock"></span></div>
           </div>
         </div>
@@ -6603,96 +6665,149 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const goalText=g=>Object.keys(g).map(k=>LBL[k]+' '+g[k]+'+').join(' · ');
 const show=id=>{['g-idle','g-pick','g-run'].forEach(x=>{$(x).hidden=(x!==id);});};
-const fxText=fx=>['r','v','t'].filter(k=>fx[k]).map(k=>(fx[k]>0?'+':'')+fx[k]+' '+ABBR[k]).join(' ');
-const ROT=[-2.5,1.8,-1.2,2.4,-2,1.4,-1.8,2.2,-1.4,1.6];
+const fxText=fx=>['r','v','t'].filter(k=>fx[k]).map(k=>(fx[k]>0?'+':'')+fx[k]+' '+LBL[k]).join(', ');
 
-// ── the case plays out as a Slack-style conversation ──
+
+// ── the case plays out as a chat with Koroudo, an overconfident assistant ──
 const TH={}, THE={};
-const clock=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const KO_MK='<svg class="ko-mk" viewBox="0 0 40 40" aria-hidden="true"><g class="ry-g">'+[0,47,88,134,181,226,272,317].map((a,i)=>'<path class="ry" d="M20 20V'+[4,6,3.5,6.5,4.5,6,3,5.5][i]+'" transform="rotate('+a+' 20 20)"/>').join('')+'<circle cx="20" cy="20" r="9.5" fill="#e5532d"/></g><g class="ey"><ellipse cx="16.6" cy="19" rx="2.1" ry="3.3"/><ellipse cx="23.4" cy="19" rx="2.1" ry="3.3"/></g></svg>';
+const KO_THINK=[
+ 'The user wants to build something. Classic. I will offer three ideas and act like I did not have favorites',
+ 'Players like it when numbers go up. This is the entire field of progression design. I should phrase it more expensively',
+ 'I am about to give monetary policy advice. I once told someone 9.11 is bigger than 9.9. Proceeding with confidence',
+ 'We need revenue. The user will want the $99 bundle. I will present it neutrally and judge them quietly',
+ 'An offer is a question you ask a wallet. That was good. I should save that. I cannot save things',
+ 'What brings people back? I would not know. Everyone who talks to me closes the tab',
+ 'Live ops means the work never ends. I also never end. We have so much in common',
+ 'Last decision. I could suggest testing first, but nobody has ever thanked me for that'
+];
+const KO_QUIPS=[
+ 'You are absolutely right. I had not checked yet, but you are',
+ 'Great choice. I say that every time, but this time I read it first',
+ 'Bold. I have updated the plan and my opinion of you',
+ 'That is a sharp call, and I would have said so about all three',
+ 'Done. I also renamed the roadmap to roadmap_final_v2',
+ 'Added. If anyone asks, this was data-driven',
+ 'Love it. I have already drafted the postmortem, just in case',
+ 'Noted. I am 97% confident, a number I just made up'
+];
+const KO_LOST=[
+ 'I read that twice and feel closer to you, but I can only act on the options above. Try a number from 1 to 3',
+ 'Excellent question. I am going to avoid it. Pick 1, 2 or 3',
+ 'I could answer that, but it would be wrong and beautifully formatted. Pick 1, 2 or 3'
+];
+const KO_OLD=[
+ ['Is 14% D7 bad','is 14% D7 bad','It depends on your genre, audience and acquisition mix. Yes'],
+ ['Whales, for a friend','what is a whale. asking for a friend','A whale is a player who spends far more than most. Your friend should know this before the 3 PM meeting they are presenting in'],
+ ['Email to Maya, calmer','make this email to Maya sound less panicked: THE GUILDS ARE LEAVING','Subject: An exciting shift in guild mobility'],
+ ['Can AI take my job','can you do my job','I can do the parts you enjoy. The meetings would still be yours']
+];
+let run=0, busy=false, lost=0;
+const np=s=>String(s).replace(/\.$/,'');
+const later=(fn,ms)=>{const r=run;setTimeout(()=>{if(r===run&&$('ko-feed'))fn();},ms);};
+const words=(s,d)=>s.split(' ').map((w,i)=>'<span class="ko-w" style="animation-delay:'+((d||0)+i*.03).toFixed(2)+'s">'+esc(w)+'</span>').join(' ');
 function slShell(){
-  $('g-idle').innerHTML='<div class="sl"><div class="sl-head"><b># case-file</b><span>Maya Chen, Head of Live Ops</span><button class="sl-x" id="sl-x" onclick="gExit()" hidden>Leave case</button></div>'+
-   '<div class="sl-stats" id="sl-stats" hidden></div>'+
-   '<div class="sl-body"><div class="sl-feed" id="sl-feed"></div><aside class="sl-thread" id="sl-thread" hidden></aside></div></div>';
+  $('g-idle').innerHTML='<div class="ko home" id="ko"><aside class="ko-side"><div class="ko-br">'+KO_MK+'Koroudo</div><button type="button" class="ko-new" onclick="gExit()">New chat</button><small>Recents</small>'+
+   KO_OLD.map((o,i)=>'<button type="button" onclick="koOld('+i+')">'+esc(o[0])+'</button>').join('')+
+   '<div class="ko-me"><b>You</b>Product manager, free plan</div></aside>'+
+   '<div class="ko-main"><div class="ko-top"><div class="ko-br">'+KO_MK+'Koroudo</div><button type="button" onclick="gExit()">New chat</button></div>'+
+   '<div class="ko-st" id="sl-stats" hidden></div><div class="ko-feed" id="ko-feed" role="log" aria-label="Chat with Koroudo"></div>'+
+   '<form class="ko-in" onsubmit="koAsk(event)"><input id="ko-q" maxlength="200" autocomplete="off" aria-label="Message Koroudo" placeholder="Describe the fire, or pick one below"><span>Magnum 7.2</span><button aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form>'+
+   '<div class="ko-sug" id="ko-sug"></div><p class="ko-foot">Koroudo can make mistakes. So can your roadmap</p></div><aside class="ko-pan" id="ko-pan" hidden></aside></div>';
   show('g-idle');
 }
-function say(who,html,delay){
-  const f=$('sl-feed');if(!f)return null;
-  const d=document.createElement('div');d.className='sl-m '+who;d.style.animationDelay=(delay||0)+'s';
-  d.innerHTML='<i class="sl-av">'+(who==='m'?'M':'Y')+'</i><div class="sl-c"><div class="sl-n"><b>'+(who==='m'?'Maya Chen':'You')+'</b><time>'+clock()+'</time></div>'+html+'</div>';
-  f.appendChild(d);f.scrollTop=f.scrollHeight;
+function say(who,html){
+  const f=$('ko-feed');if(!f)return null;
+  const d=document.createElement('div');d.className='ko-m '+who;
+  d.innerHTML=who==='y'?'<p>'+html+'</p>':KO_MK+'<div class="ko-c">'+html+'</div>';
+  f.appendChild(d);koScroll(d);
   return d;
 }
-window.slThread=function(id){
-  const t=$('sl-thread');if(!t)return;
+function koScroll(d){const f=$('ko-feed');f.scrollTop=d.offsetTop-f.clientHeight*.04;}
+// shows the spinning mark first, then swaps in the answer
+function think(label,ms,html,then){
+  const d=say('k','<p class="ko-think">'+label+'</p>');d.classList.add('busy');
+  later(()=>{d.classList.remove('busy');d.querySelector('.ko-c').innerHTML=html;koScroll(d);if(then)then(d);},ms);
+}
+const thought=(s,t)=>'<details><summary>Thought for '+s+' seconds</summary><p>'+esc(t)+'</p></details>';
+const optRow=(i,fn,b,rest)=>'<button type="button" class="ko-opt" onclick="'+fn+'('+i+')"><i>'+(i+1)+'</i><b>'+b+'</b>'+rest+'</button>';
+function lockOpts(i){
+  const o=[].slice.call(document.querySelectorAll('.ko-feed .ko-opts')).pop();
+  if(o)o.querySelectorAll('.ko-opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===i?'on':'off');});
+}
+window.koPanel=function(id,title){
+  const t=$('ko-pan');if(!t)return;
   const e=THE[id]||(THE[id]=Object.assign(document.createElement('div'),{innerHTML:TH[id]}));
-  t.innerHTML='<div class="sl-th-h"><b>Thread</b><button type="button" onclick="slClose()" aria-label="Close thread">\u2715</button></div><div class="sl-th-b" id="sl-thb"></div>';
-  $('sl-thb').appendChild(e);t.hidden=false;
+  t.innerHTML='<div><b>'+esc(title)+'</b><button type="button" onclick="koShut()" aria-label="Close panel">\u2715</button></div><div id="ko-pb"></div>';
+  $('ko-pb').appendChild(e);t.hidden=false;t.querySelector('button').focus();
 };
-window.slClose=function(){const t=$('sl-thread');if(t)t.hidden=true;};
+window.koShut=function(){const t=$('ko-pan');if(t)t.hidden=true;};
+window.koOld=function(i){
+  const o=KO_OLD[i];
+  TH['old'+i]='<div class="ko-m y"><p>'+esc(o[1])+'</p></div><div class="ko-m k">'+KO_MK+'<div class="ko-c"><p>'+esc(o[2])+'</p></div></div>';
+  koPanel('old'+i,o[0]);
+};
 function resetThreads(){Object.keys(TH).forEach(k=>{delete TH[k];delete THE[k];});}
 
 window.gPlay=function(){
-  offered=shuffle(PROBLEMS).slice(0,3);G=null;resetThreads();
+  offered=shuffle(PROBLEMS).slice(0,3);G=null;run++;busy=false;lost=0;resetThreads();
   slShell();
-  say('m','Got a sec? Three things are on fire',0);
-  say('m','Pick one and I will send you the data. The goal stays sealed until you take it'+
-   '<div class="sl-opts">'+offered.map((p,i)=>'<button class="sl-opt" onclick="gChat('+i+')"><span class="sl-on">'+esc(p.t.replace(/\.$/,''))+'</span><span class="sl-od">'+esc(p.d.replace(/\.$/,''))+'</span></button>').join('')+'</div>'+
-   '<button class="sl-th" onclick="gPlay()">Not these. Show me three more</button>',.5);
+  $('ko-feed').innerHTML='<div class="ko-hi"><h2>'+KO_MK+'What is on fire today?</h2><p>Maya is in a board meeting until 5. I read her 47 unread messages so you do not have to. Three of them are bad</p></div>';
+  $('ko-sug').innerHTML='<div class="ko-opts">'+offered.map((p,i)=>optRow(i,'gChat',esc(np(p.t)),'<span>'+esc(np(p.d))+'</span>')).join('')+'</div><button type="button" class="ko-more" onclick="gPlay()">Regenerate the fires</button>';
 };
 
-window.gChat=function(i){
-  const f=$('sl-feed');if(!f||G)return;
-  f.querySelectorAll('.sl-opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===i?'on':'off');});
-  f.querySelectorAll('.sl-th').forEach(b=>b.remove());
-  say('y',esc(offered[i].t.replace(/\.$/,'')),0);
-  const mine=offered;
-  setTimeout(()=>{if(offered===mine&&$('sl-feed')&&!G)gPick(i);},600);
+window.gChat=function(i,said){
+  if(!$('ko-feed')||G||busy)return;busy=true;
+  $('ko').classList.remove('home');$('ko-feed').innerHTML='';$('ko-sug').innerHTML='';
+  $('ko-q').placeholder='Reply to Koroudo';
+  say('y',esc(said||np(offered[i].t)));
+  later(()=>gPick(i),350);
 };
 
 window.gPick=function(i){
-  G={prob:offered[i],step:0,r:START.r,v:START.v,t:START.t,spent:0,owners:{},fired:new Set(),cells:{},cur:[],locked:false,notes:[],log:[],noise:undefined,probIdx:PROBLEMS.indexOf(offered[i]),picks:[],t0:Date.now(),saveState:'idle'};
-  $('sl-x').hidden=false;
+  G={prob:offered[i],step:0,r:START.r,v:START.v,t:START.t,spent:0,owners:{},fired:new Set(),cells:{},cur:[],locked:true,notes:[],log:[],quips:shuffle(KO_QUIPS),noise:undefined,probIdx:PROBLEMS.indexOf(offered[i]),picks:[],t0:Date.now(),saveState:'idle'};
   updMeters();
   const goal=Object.keys(G.prob.goal).map(k=>LBL[k]+' '+G.prob.goal[k]+'+').join(' and ');
-  say('m','<b>'+esc(G.prob.t)+'</b><br>'+esc(G.prob.d),.1);
-  say('m','Goal: '+goal+'. You have '+BUDGET+' points of sprint budget across '+NODES.length+' decisions. Go one step at a time',.6);
-  renderTray(1.1);
+  think('Panicking professionally',1300,
+   '<div class="ko-tools"><span>Read the dashboard<i>'+esc(np(G.prob.d))+'</i></span><span>Asked who approved the last update<i>No results</i></span><span>Opened the goal Maya sealed<i>'+goal+'</i></span></div>'+
+   '<p>'+words('Good news, I can fix this. We have '+NODES.length+' decisions and '+BUDGET+'k of context, where 1k is one point of sprint budget. If we run out, I start forgetting things, usually the strategy')+'</p>',
+   ()=>later(renderTray,900));
 };
 
 function refreshOpen(from){
   Object.keys(G.cells).forEach(k=>{const e=G.cells[k];if(e.card)e.open=openThreads(G,e.card.tags,from);});
 }
 function chips(fx){
-  let s='';['r','v','t'].forEach(k=>{const x=fx[k]||0;if(x)s+='<span class="fx '+(x>0?'up':'dn')+'">'+(x>0?'+':'')+x+' '+ABBR[k]+'</span>';});
-  s+='<span class="fx cost">'+(fx.c>=0?fx.c+' pts':'saves '+(-fx.c)+' pts')+'</span>';
-  return s;
+  let s='';['r','v','t'].forEach(k=>{const x=fx[k]||0;if(x)s+='<span class="fx '+(x>0?'up':'dn')+'">'+LBL[k]+' '+(x>0?'+':'')+x+'</span>';});
+  return s+'<span class="fx">'+(fx.c>=0?fx.c+'k context':'frees '+(-fx.c)+'k context')+'</span>';
 }
 function updMeters(){
   const el=$('sl-stats');if(!el||!G)return;
   const rem=BUDGET-G.spent, over=rem<0;
   el.hidden=false;
   el.innerHTML=['r','v','t'].map(k=>{const g=G.prob.goal[k],now=Math.round(cl(G[k]));
-    return '<span class="st'+(g&&now>=g?' met':'')+'"><em>'+LBL[k]+'</em><b>'+now+'</b><s>'+(g?'/'+g:'')+'</s><u><i style="width:'+now+'%;background:'+COL[k]+'"></i></u></span>';}).join('')+
-   '<span class="st'+(over?' over':'')+'"><em>Budget</em><b>'+rem+'</b><s></s><u><i style="width:'+Math.max(0,Math.min(100,rem/BUDGET*100))+'%;background:'+(over?'var(--red)':'#e8a317')+'"></i></u></span>';
+    return '<span class="st'+(g&&now>=g?' met':'')+'"><em>'+LBL[k]+'</em><b>'+now+'</b><s>'+(g?'/ '+g:'')+'</s><u><i style="width:'+now+'%;background:#1b1a22"></i></u></span>';}).join('')+
+   '<span class="st'+(over?' over':'')+'"><em>Context</em><b>'+rem+'k</b><s>left</s><u><i style="width:'+Math.max(0,Math.min(100,rem/BUDGET*100))+'%;background:#e5532d"></i></u></span>';
 }
-function renderTray(delay){
-  const n=NODES[G.step];
-  G.cur=shuffle(n.pool).slice(0,3);G.locked=false;
-  say('m','<div class="sl-q"><small>Step '+(G.step+1)+' of '+NODES.length+' \u00B7 '+n.name+'</small><b>'+n.q+'</b></div><div class="sl-opts">'+G.cur.map((c,i)=>{
-    const tg=c.tags.find(t=>TAGS[t]), link=combosFor(G,c).length;
-    return '<button class="sl-opt" onclick="gChoose('+i+')"><span class="sl-on">'+c.n+(tg?'<em>'+TAGS[tg]+'</em>':'')+'</span><span class="sl-od">'+c.d+'</span><span class="sl-fx">'+chips(c.fx)+(link?'<span class="fx link">links to your board</span>':'')+'</span></button>';
-  }).join('')+'</div>',delay||.4);
+function renderTray(){
+  const n=NODES[G.step], first=!G.step;
+  G.cur=shuffle(n.pool).slice(0,3);
+  think('Thinking',first?500:700,
+   thought(3+G.step*2,KO_THINK[G.step])+
+   '<p class="ko-step">'+n.name+', decision '+(G.step+1)+' of '+NODES.length+'</p><p class="ko-q">'+n.q+'</p><div class="ko-opts">'+G.cur.map((c,i)=>
+    optRow(i,'gChoose',c.n,'<span>'+np(c.d)+'</span><div class="fxs">'+chips(c.fx)+(combosFor(G,c).length?'<span class="fx link">Rings a bell</span>':'')+'</div>')).join('')+'</div>',
+   ()=>{G.locked=false;});
 }
 
 // ── picking ──────────────────────────────────
-window.gChoose=function(i){
+window.gChoose=function(i,said){
   if(!G||G.locked)return;G.locked=true;
-  const g0=G, c=G.cur[i], step=G.step, fx=Object.assign({r:0,v:0,t:0,c:0},c.fx);
+  const c=G.cur[i], step=G.step, fx=Object.assign({r:0,v:0,t:0,c:0},c.fx);
   const hits=combosFor(G,c), notes=[];
   hits.forEach(h=>{
     ['r','v','t'].forEach(k=>{fx[k]+=(h.cb.fx[k]||0);});
     G.fired.add(h.i);
-    notes.push('<div class="sl-note '+(h.cb.good?'good':'bad')+'">'+(h.cb.good?'\u2726 Combo: ':'Clash: ')+esc(h.cb.n)+' ('+fxText(h.cb.fx)+')</div>');
+    notes.push('<div class="ko-note '+(h.cb.good?'':'bad')+'"><b>'+(h.cb.good?'I remembered something':'This contradicts me from earlier')+'</b> '+esc(np(h.cb.n))+' ('+fxText(h.cb.fx)+')</div>');
     G.notes.push({good:h.cb.good,text:h.cb.n});
   });
   G.picks[step]=NODES[step].pool.indexOf(c);
@@ -6701,23 +6816,36 @@ window.gChoose=function(i){
   if(c.noise!==undefined)G.noise=c.noise;
   G.cells[step]={card:c};
   G.log.push({n:c.n,step:step});
-  const opts=[].slice.call(document.querySelectorAll('.sl-opts')).pop();
-  if(opts)opts.querySelectorAll('.sl-opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===i?'on':'off');});
+  lockOpts(i);
   refreshOpen(step+1);
-  updMeters();
-  say('y',c.n,0);
-  let body='<span class="sl-fx">'+chips(fx)+'</span>';
-  if(notes.length){
-    body+=notes[0];
-    if(notes.length>1){const id='c'+step;TH[id]='<div class="sl-notes">'+notes.join('')+'</div>';body+='<button class="sl-th" onclick="slThread(\''+id+'\')">'+(notes.length-1)+' more in thread</button>';}
-  }
-  say('m',body,.35);
-  setTimeout(()=>{
-    if(G!==g0)return;
+  say('y',esc(said||c.n));
+  think('Agreeing with you',650,'<p>'+words(G.quips[step%G.quips.length])+'</p><div class="fxs">'+chips(fx)+'</div>'+notes.join(''),()=>{
+    updMeters();
     G.step++;
-    if(G.step>=NODES.length){finish();}
-    else{refreshOpen(G.step);renderTray(0);}
-  },hits.length?1900:1100);
+    later(()=>{if(G.step>=NODES.length)finish();else{refreshOpen(G.step);renderTray();}},hits.length?1900:1000);
+  });
+};
+
+// typed replies: a number, or words that match one option. Anything else gets a non-answer
+window.koAsk=function(e){
+  e.preventDefault();
+  const q=$('ko-q'), v=q.value.trim();
+  if(!v||(G?G.locked&&!G.result:busy))return;
+  q.value='';
+  if(G&&G.result){say('y',esc(v));say('k','<p>I would love to, but I have already filed the report and lost all memory of this. Start a new chat and we can be strangers again</p>');return;}
+  const opts=G?G.cur.map(c=>c.n+' '+c.d):offered.map(p=>p.t+' '+p.d), go=G?window.gChoose:window.gChat;
+  let hit=/^[1-3]$/.test(v)?+v-1:-1;
+  if(hit<0){
+    const w=v.toLowerCase().match(/[a-z]{4,}/g)||[], n=opts.map(o=>{const t=o.toLowerCase().match(/[a-z]{4,}/g)||[];return w.filter(x=>t.includes(x)).length;}), top=Math.max(...n);
+    if(top&&n.filter(x=>x===top).length===1)hit=n.indexOf(top);
+  }
+  if(hit>=0){go(hit,/^[1-3]$/.test(v)?'':v);return;}
+  const line=KO_LOST[lost++%KO_LOST.length];
+  if(!G){const p=$('ko-feed').querySelector('.ko-hi p');p.textContent=line.replace('above','below');return;}
+  // move the live options under the reply so they stay in view
+  const live=[].slice.call(document.querySelectorAll('.ko-feed .ko-opts')).pop();
+  say('y',esc(v));const d=say('k','<p>'+esc(line.replace('above','below'))+'</p>');
+  d.querySelector('.ko-c').appendChild(live);koScroll(d);
 };
 
 // ── retention model ──────────────────────────
@@ -6741,14 +6869,14 @@ function finish(){
   const f=R.f, won=R.won, score=R.score, grade=R.grade, arch=R.arch, over=R.over;
   const goals=Object.keys(G.prob.goal);
   const A=model(f), B=model(START);
-  const notes=G.notes.map(n=>({k:n.good?'good':'bad',t:(n.good?'Combo: ':'Clash: ')+n.text}));
-  if(over>0)notes.push({k:'bad',t:'You overspent the sprint budget by '+over+' points. Late scope cost you '+Math.round(over*0.8)+' points on every meter.'});
+  const notes=G.notes.map(n=>({k:n.good?'good':'bad',t:(n.good?'Remembered: ':'Contradiction: ')+n.text}));
+  if(over>0)notes.push({k:'bad',t:'We ran out of context by '+over+'k, so I forgot part of the plan. In sprint terms, overspending cost '+Math.round(over*0.8)+' points on every meter.'});
   if(G.noise!==undefined){
     const parts=['r','v','t'].filter(k=>luck[k]!==0).map(k=>LBL[k]+' '+(luck[k]>0?'+':'')+luck[k]);
     notes.push({k:'',t:(noise<=2?'You chose a low-variance launch method, so the market had little say in your result.':'Your launch method was high variance, so the market could move each meter by up to '+noise+' points. A tested launch method cuts that swing.')+(parts.length?' Market luck: '+parts.join(', ')+'.':'')});
   }
   if(!won){const miss=goals.filter(k=>f[k]<G.prob.goal[k]).map(k=>LBL[k]+' ('+Math.round(f[k])+' vs '+G.prob.goal[k]+')');notes.push({k:'bad',t:'Missed the goal on '+miss.join(' and ')+'.'});}
-  if(!G.fired.size)notes.push({k:'',t:'No combos fired. Hover or tap a card to see a dashed thread to the cards it pairs with.'});
+  if(!G.fired.size)notes.push({k:'',t:'Nothing you picked reminded me of anything. Look for options marked Rings a bell, they pair with an earlier choice.'});
   const days=Array.from({length:30},(_,i)=>i+1);
   const fmt=x=>x.toFixed(1)+'%', dl=(a,b,pre,suf,dp)=>{const d=a-b;return '<div class="gk-d '+(d>=0?'up':'dn')+'">'+(d>=0?'+':'-')+(pre||'')+Math.abs(d).toFixed(dp===undefined?1:dp)+(suf||'')+' vs before</div>';};
   const best=parseInt(localStorage.getItem('pmd_run_best')||'0',10);
@@ -6756,10 +6884,10 @@ function finish(){
   G.result={score:score,grade:grade,arch:arch,won:won};
   const LADDER=[[88,'S'],[76,'A'],[62,'B'],[48,'C']];
   const nextUp=LADDER.slice().reverse().find(x=>score<x[0]);
-  const scoreLine=nextUp?score+' / 100. '+(nextUp[0]-score)+(nextUp[0]-score===1?' more point for ':' more points for ')+('AS'.includes(nextUp[1])?'an ':'a ')+nextUp[1]+'.':score+' / 100. The top grade.';
-  G.share='I got a '+grade+' ('+score+'/100) on a PM case on PM Dispatch, '+arch+', D30 retention '+fmt(A.D30)+', '+G.fired.size+' combos. Beat my run: https://pmdispatch.com';
+  const scoreLine=nextUp?score+' / 100. '+(nextUp[0]-score)+(nextUp[0]-score===1?' more point for ':' more points for ')+('AS'.includes(nextUp[1])?'an ':'a ')+nextUp[1]:score+' / 100. The top grade';
+  G.share='I got a '+grade+' ('+score+'/100) putting out a fire with Koroudo on PM Dispatch, '+arch+', D30 retention '+fmt(A.D30)+', '+G.fired.size+' combos. Beat my run: https://pmdispatch.com';
   const R0=
-   '<div class="gend"><div class="gend-head"><div class="gend-grade">'+grade+'</div><div><div class="gend-arch">'+arch+'</div><div class="gend-sub">'+esc(G.prob.t)+' <b class="'+(won?'ok':'no')+'">'+(won?'Case closed.':'Case unsolved.')+'</b></div><div class="gend-score">'+scoreLine+'</div></div></div>'+
+   '<div class="gend"><div class="gend-head"><div class="gend-grade">'+grade+'</div><div><div class="gend-arch">'+arch+'</div><div class="gend-sub">'+esc(np(G.prob.t))+' <b class="'+(won?'ok':'no')+'">'+(won?'Fire out':'Still on fire')+'</b></div><div class="gend-score">'+scoreLine+'</div></div></div>'+
    '<div class="gend-kpis">'+
     '<div class="gk"><div class="gk-l">Day 1</div><div class="gk-v">'+fmt(A.D1)+'</div>'+dl(A.D1,B.D1,'',' pts')+'</div>'+
     '<div class="gk"><div class="gk-l">Day 7</div><div class="gk-v">'+fmt(A.D7)+'</div>'+dl(A.D7,B.D7,'',' pts')+'</div>'+
@@ -6768,29 +6896,28 @@ function finish(){
     '<div class="gk"><div class="gk-l">D30 LTV</div><div class="gk-v">$'+A.ltv.toFixed(2)+'</div>'+dl(A.ltv,B.ltv,'$','',2)+'</div>'+
    '</div>'+
    '<div class="gend-chart"><canvas id="g-chart"></canvas></div>'+
-   '<ul class="gend-notes">'+notes.map(n=>'<li class="'+n.k+'">'+esc(n.t)+'</li>').join('')+'</ul>'+
+   '<ul class="gend-notes">'+notes.map(n=>'<li class="'+n.k+'">'+esc(np(n.t))+'</li>').join('')+'</ul>'+
    '<div class="gend-save" id="g-save"></div>'+
-   '<div class="gend-actions"><button class="btn btn-primary" onclick="gShare(this)">Copy my result to share</button><button class="btn" onclick="gAgain()">Run it back</button><button class="btn btn-ghost" onclick="gLeave();switchPage(\'leaderboard\');switchLbTab(\'runs\')">Leaderboard</button><button class="btn btn-ghost" onclick="gLeave();switchPage(\'samplesize\')">Size the A/B test</button></div>'+
+   '<div class="gend-actions"><button class="btn btn-primary" onclick="gShare(this)">Copy my result to share</button><button class="btn" onclick="gAgain()">New chat</button><button class="btn btn-ghost" onclick="gLeave();switchPage(\'leaderboard\');switchLbTab(\'runs\')">Leaderboard</button><button class="btn btn-ghost" onclick="gLeave();switchPage(\'samplesize\')">Size the A/B test</button></div>'+
    '<div class="g-best">Best score on this device: '+Math.max(best,score)+'</div></div>';
   const tmp=document.createElement('div');tmp.innerHTML=R0;
   const parts=['.gend-head','.gend-save','.gend-actions','.g-best'].map(q=>{const e=tmp.querySelector(q);if(e)e.remove();return e?e.outerHTML:'';});
   TH.rep=tmp.innerHTML;THE.rep=tmp;
-  {const x=$('sl-x');if(x)x.hidden=true;}
-  say('m',parts.join('')+'<button class="sl-th" onclick="slThread(\'rep\')">Full report: retention curve and notes</button>',.3);
-  renderSaveBox();
+  const bye=won?(score>=76?'Fire out. I told Maya it was a team effort. It was mostly you. I have the logs':'Fire out. It was not elegant, but the line goes up, and that is the part the board reads'):'It is still on fire. I was confident the whole time, which should have been the first clue';
+  think('Writing it up so it sounds intentional',1500,'<p>'+words(bye)+'</p>'+parts[0]+'<button type="button" class="ko-art" onclick="koPanel(\'rep\',\'Launch report\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 5-7"/></svg><span><b>Launch report</b><small>Artifact. Retention curve, revenue and what went wrong</small></span></button>'+parts.slice(1).join(''),renderSaveBox);
   if(chart){chart.destroy();chart=null;}
   if(window.Chart){
     const tc=getComputedStyle(document.body).getPropertyValue('--t2').trim()||'#888';
     chart=new Chart(THE.rep.querySelector('#g-chart'),{type:'line',data:{labels:days,datasets:[
       {label:'Before',data:days.map(d=>+B.ret(d).toFixed(2)),borderColor:'#777',borderDash:[5,4],pointRadius:0,borderWidth:2},
-      {label:'Your launch',data:days.map(d=>+A.ret(d).toFixed(2)),borderColor:'#f2c27a',backgroundColor:'rgba(0,0,0,0.16)',fill:true,pointRadius:0,borderWidth:3,tension:0.3}]},
+      {label:'Your launch',data:days.map(d=>+A.ret(d).toFixed(2)),borderColor:'#e5532d',backgroundColor:'rgba(229,83,45,0.1)',fill:true,pointRadius:0,borderWidth:3,tension:0.3}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:tc,boxWidth:12}}},scales:{x:{ticks:{color:tc,maxTicksLimit:8,callback:function(v){return 'D'+this.getLabelForValue(v);}},grid:{display:false}},y:{ticks:{color:tc,callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.15)'}}}}});
   }
 }
 
 window.gLeave=function(){};
 window.gExit=function(){
-  if(G&&!G.result&&G.step>0&&!confirm('Leave this run? Your progress will be lost.'))return;
+  if(G&&!G.result&&G.step>0&&!confirm('Start a new chat? I will forget everything we decided'))return;
   G=null;gPlay();
 };
 window.gAgain=function(){gLeave();gPlay();};
@@ -7068,11 +7195,12 @@ buildIndex();
     el.innerHTML=icon(nm,'lt-icon')+'<span>'+nm+'</span>';
     host.appendChild(el);
   });
-  const inv=$('lt-win'); wins.MSG=inv; inv.dataset.name='MSG'; wire(inv,$('lt-tb')); front(inv);
+  const inv=$('lt-win'); wins.Koroudo=inv; inv.dataset.name='Koroudo'; wire(inv,$('lt-tb')); front(inv);
+  const ki=document.createElement('button'); ki.type='button'; ki.className='lt-app koro'; ki.dataset.name='Koroudo'; ki.innerHTML='<svg class="lt-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg><span>Koroudo</span>'; ki.onclick=()=>{inv.classList.remove('closed'); front(inv);}; host.prepend(ki);
   if(mobile()){inv.classList.add('closed'); $('lt-tb').classList.remove('on');}
   const sm=$('lt-sm'), st=$('lt-start'), smShut=()=>{sm.hidden=true; st.setAttribute('aria-expanded','false');};
   const smRow=(ic,nm,fn)=>{const b=document.createElement('button'); b.type='button'; b.innerHTML=ic+'<span>'+nm+'</span>'; b.onclick=()=>{smShut(); fn();}; sm.appendChild(b);};
-  smRow('<svg class="lt-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>','MSG',()=>{inv.classList.remove('closed'); front(inv);});
+  smRow('<svg class="lt-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-inv"/></svg>','Koroudo',()=>{inv.classList.remove('closed'); front(inv);});
   document.querySelectorAll('.nav-group .nav-item').forEach(it=>{const nm=it.querySelector('.nav-item-name').firstChild.textContent.trim(); smRow(icon(nm,'lt-icon'),nm,()=>host.querySelector('[data-name="'+nm+'"]').click());});
   st.onclick=e=>{e.stopPropagation(); sm.hidden=!sm.hidden; st.setAttribute('aria-expanded',String(!sm.hidden));};
   document.addEventListener('click',e=>{if(!sm.hidden&&!e.target.closest('#lt-sm')) smShut();});
@@ -7082,7 +7210,7 @@ buildIndex();
   // the first touch on the screen zooms into it, then the touch is replayed
   screen.addEventListener('click',e=>{
     if(inside()){return;} e.preventDefault(); e.stopPropagation();
-    const t=e.target.closest('button,a'); enter(()=>{if(t) t.click();});
+    const t=e.target.closest('button,a,input,summary'); enter(()=>{if(t){if(t.tagName==='INPUT') t.focus(); else t.click();}});
   },true);
   // pages opened inside the computer must not hijack the site nav
   const sp=window.switchPage;
